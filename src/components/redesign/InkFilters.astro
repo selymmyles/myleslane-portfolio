@@ -72,6 +72,18 @@
       <feComposite in="inkColor" in2="alphaMask" operator="in" />
     </filter>
 
+    <!-- Thin horizontal rules & ground lines: gentle organic wobble without pinching -->
+    <filter id="ink-rule" x="-4%" y="-150%" width="108%" height="400%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028 0.06" numOctaves="2" seed="91" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="wobbled" />
+      <feGaussianBlur in="wobbled" stdDeviation="0.25" result="soft" />
+      <feComponentTransfer in="soft" result="alphaMask">
+        <feFuncA type="linear" slope="4.5" intercept="-1.4" />
+      </feComponentTransfer>
+      <feFlood flood-color="#17243F" result="inkColor" />
+      <feComposite in="inkColor" in2="alphaMask" operator="in" />
+    </filter>
+
     <!-- Maroon ink lines for Uptown Trolley transit tracks and station stops -->
     <filter id="ink-maroon" x="-30%" y="-25%" width="160%" height="150%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.036 0.042" numOctaves="2" seed="43" result="noise" />

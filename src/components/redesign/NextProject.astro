@@ -128,8 +128,8 @@ const { title, href, description, inProgress = false, variant } = Astro.props;
 
     <!-- Drawn ink ground line along the bottom of the peeking visuals -->
     <svg
-      class="next-ground-desktop ink-line"
-      viewBox="0 -6 1312 19"
+      class="next-ground-desktop"
+      viewBox="0 -10 1312 24"
       preserveAspectRatio="none"
       fill="none"
       aria-hidden="true"
@@ -137,13 +137,14 @@ const { title, href, description, inProgress = false, variant } = Astro.props;
       <path
         d="M2 3.4c258-1.4 558 1.2 818-0.2s370-0.6 490 0.6"
         stroke="#17243F"
-        stroke-width="3.8"
+        stroke-width="3.4"
         stroke-linecap="round"
+        filter="url(#ink-rule)"
       />
     </svg>
     <svg
-      class="next-ground-phone ink-line"
-      viewBox="0 -6 354 19"
+      class="next-ground-phone"
+      viewBox="0 -10 354 24"
       preserveAspectRatio="none"
       fill="none"
       aria-hidden="true"
@@ -151,8 +152,9 @@ const { title, href, description, inProgress = false, variant } = Astro.props;
       <path
         d="M2 3.4c70-1.4 150 1.2 221-0.2s100-0.6 129 0.6"
         stroke="#17243F"
-        stroke-width="3.8"
+        stroke-width="3.4"
         stroke-linecap="round"
+        filter="url(#ink-rule)"
       />
     </svg>
   </div>
@@ -316,8 +318,8 @@ const { title, href, description, inProgress = false, variant } = Astro.props;
   .next-ground-desktop {
     display: block;
     width: 100%;
-    height: 16px;
-    margin-top: -8px;
+    height: 24px;
+    margin-top: -13px;
     position: relative;
     z-index: 3;
     overflow: visible;
@@ -433,8 +435,8 @@ const { title, href, description, inProgress = false, variant } = Astro.props;
     .next-ground-phone {
       display: block;
       width: 100%;
-      height: 16px;
-      margin-top: -8px;
+      height: 24px;
+      margin-top: -13px;
       position: relative;
       z-index: 3;
       overflow: visible;
