@@ -1,0 +1,443 @@
+---
+import Tag from "./Tag.astro";
+
+interface Props {
+  title: string;
+  href: string;
+  description: string;
+  inProgress?: boolean;
+  variant: "trolley" | "janus" | "gift-spot";
+}
+
+const { title, href, description, inProgress = false, variant } = Astro.props;
+---
+
+<section class="next-project" aria-label={`Next project: ${title}`}>
+  <div class="next-project-inner page-shell">
+    <a href={href} class="next-project-stage">
+      <div class="next-words">
+        <div class="next-title-and-text">
+          <div class="next-eyebrow-block">
+            <span class="next-label">Next project</span>
+            <div class="next-title-row">
+              <h2 class="next-title ink-title">{title}</h2>
+              <!-- Desktop curved arrow (pointing right to the pictures) -->
+              <svg
+                class="next-arrow-desktop ink-line"
+                viewBox="-6 -8 148 76"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 50c28-36 74-46 118-16"
+                  stroke="#17243F"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M108 15l13 21-24 6"
+                  stroke="#17243F"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <p class="next-desc">{description}</p>
+        </div>
+
+        <div class="next-bottom-meta">
+          {inProgress && <Tag label="In progress" variant="progress" />}
+          <!-- Phone curved arrow (arching down into the pictures) -->
+          <svg
+            class="next-arrow-phone ink-line"
+            viewBox="-6 -6 132 62"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 9c40-9 88-3 100 35m-15.5-14l15.5 14 8-19.5"
+              stroke="#17243F"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div class={`next-pictures next-pictures--${variant}`}>
+        {variant === "trolley" && (
+          <div class="next-phones-trio">
+            <img
+              src="/redesign/gift-spot/next-trolley-lock.png"
+              alt="Uptown Trolley lock screen alert"
+              class="next-phone next-phone--left"
+              loading="lazy"
+            />
+            <img
+              src="/redesign/gift-spot/next-trolley-riding.png"
+              alt="Uptown Trolley riding screen"
+              class="next-phone next-phone--right"
+              loading="lazy"
+            />
+            <img
+              src="/redesign/gift-spot/next-trolley-leave.png"
+              alt="Uptown Trolley leave in 10 screen"
+              class="next-phone next-phone--center"
+              loading="lazy"
+            />
+          </div>
+        )}
+        {variant === "janus" && (
+          <div class="next-macbook-wrap">
+            <img
+              src="/redesign/uptown-trolley/next-janus-macbook.png"
+              alt="Janus MacBook side by side parity canvas"
+              class="next-macbook"
+              loading="lazy"
+            />
+          </div>
+        )}
+        {variant === "gift-spot" && (
+          <div class="next-phones-trio">
+            <img
+              src="/redesign/janus/next-gs-mom.png"
+              alt="Gift Spot Mom's shelf"
+              class="next-phone next-phone--left"
+              loading="lazy"
+            />
+            <img
+              src="/redesign/janus/next-gs-given.png"
+              alt="Gift Spot Given celebration"
+              class="next-phone next-phone--right"
+              loading="lazy"
+            />
+            <img
+              src="/redesign/janus/next-gs-home.png"
+              alt="Gift Spot Home screen"
+              class="next-phone next-phone--center"
+              loading="lazy"
+            />
+          </div>
+        )}
+      </div>
+    </a>
+
+    <!-- Drawn ink ground line along the bottom of the peeking visuals -->
+    <svg
+      class="next-ground-desktop ink-line"
+      viewBox="0 -6 1312 19"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2 3.4c258-1.4 558 1.2 818-0.2s370-0.6 490 0.6"
+        stroke="#17243F"
+        stroke-width="3.8"
+        stroke-linecap="round"
+      />
+    </svg>
+    <svg
+      class="next-ground-phone ink-line"
+      viewBox="0 -6 354 19"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2 3.4c70-1.4 150 1.2 221-0.2s100-0.6 129 0.6"
+        stroke="#17243F"
+        stroke-width="3.8"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+</section>
+
+<style>
+  .next-project {
+    width: 100%;
+    padding-bottom: 64px;
+  }
+
+  .next-project-inner {
+    position: relative;
+  }
+
+  .next-project-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 596fr) minmax(0, 716fr);
+    align-items: end;
+    min-height: 432px;
+    color: inherit;
+  }
+
+  .next-project-stage:hover .next-title {
+    opacity: 0.82;
+  }
+
+  .next-words {
+    align-self: start;
+    padding-top: 104px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    z-index: 2;
+  }
+
+  .next-title-and-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .next-eyebrow-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .next-label {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--navy-soft);
+  }
+
+  .next-title-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .next-title {
+    margin: 0;
+    font-size: var(--text-title);
+    font-weight: 900;
+    line-height: var(--text-title-lh);
+    letter-spacing: var(--text-title-ls);
+    color: var(--navy);
+    white-space: nowrap;
+    transition: opacity 160ms ease;
+  }
+
+  .next-arrow-desktop {
+    width: 130px;
+    height: 62px;
+    flex-shrink: 0;
+    overflow: visible;
+    transform: translateY(-2px);
+  }
+
+  .next-arrow-phone {
+    display: none;
+  }
+
+  .next-desc {
+    margin: 0;
+    max-width: 460px;
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: var(--text-body-lh);
+    color: var(--navy);
+  }
+
+  .next-bottom-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Peeking pictures clipped cleanly at the ground line */
+  .next-pictures {
+    position: relative;
+    height: 432px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  .next-phones-trio {
+    position: relative;
+    width: 636px;
+    max-width: 100%;
+    height: 432px;
+  }
+
+  .next-phone {
+    position: absolute;
+    width: 41.5%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .next-phone--left {
+    left: 0;
+    top: 104px;
+    z-index: 1;
+  }
+
+  .next-phone--right {
+    right: 0;
+    top: 104px;
+    z-index: 1;
+  }
+
+  .next-phone--center {
+    left: 29.25%;
+    top: 44px;
+    z-index: 2;
+    filter: drop-shadow(0 6px 26px rgba(23, 36, 63, 0.22));
+  }
+
+  .next-macbook-wrap {
+    width: 636px;
+    max-width: 100%;
+    height: 432px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding-bottom: 1px;
+  }
+
+  .next-macbook {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .next-ground-desktop {
+    display: block;
+    width: 100%;
+    height: 16px;
+    margin-top: -8px;
+    position: relative;
+    z-index: 3;
+    overflow: visible;
+  }
+
+  .next-ground-phone {
+    display: none;
+  }
+
+  @media (max-width: 1120px) and (min-width: 861px) {
+    .next-arrow-desktop {
+      width: 90px;
+      height: 46px;
+    }
+    .next-title {
+      font-size: clamp(42px, 4.6vw, 60px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .next-project {
+      padding-bottom: 61px;
+    }
+
+    .next-project-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .next-words {
+      padding-top: 0;
+      padding-bottom: 0;
+      gap: 20px;
+    }
+
+    .next-title-and-text {
+      gap: 10px;
+    }
+
+    .next-label {
+      font-size: 16px;
+    }
+
+    .next-title {
+      font-size: var(--text-title);
+      white-space: normal;
+    }
+
+    .next-arrow-desktop {
+      display: none;
+    }
+
+    .next-bottom-meta {
+      position: relative;
+      min-height: 44px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .next-arrow-phone {
+      display: block;
+      width: 112px;
+      height: 50px;
+      margin-left: auto;
+      margin-right: 28px;
+      margin-bottom: -14px;
+      overflow: visible;
+    }
+
+    .next-pictures {
+      height: 270px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .next-phones-trio {
+      width: 354px;
+      height: 270px;
+    }
+
+    .next-phone {
+      width: 44%;
+    }
+
+    .next-phone--left {
+      left: 0;
+      top: 72px;
+    }
+
+    .next-phone--right {
+      right: 0;
+      top: 72px;
+    }
+
+    .next-phone--center {
+      left: 28%;
+      top: 28px;
+    }
+
+    .next-macbook-wrap {
+      width: 354px;
+      height: 270px;
+      justify-content: center;
+      padding-bottom: 4px;
+    }
+
+    .next-ground-desktop {
+      display: none;
+    }
+
+    .next-ground-phone {
+      display: block;
+      width: 100%;
+      height: 16px;
+      margin-top: -8px;
+      position: relative;
+      z-index: 3;
+      overflow: visible;
+    }
+  }
+</style>

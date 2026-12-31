@@ -1,0 +1,1583 @@
+---
+import RedesignLayout from "../../layouts/RedesignLayout.astro";
+import Tag from "../../components/redesign/Tag.astro";
+import NextProject from "../../components/redesign/NextProject.astro";
+import ConfettiCanvas from "../../components/redesign/ConfettiCanvas.astro";
+import { generatePaperPaths, generateSawtoothEdge, type PaperKind } from "../../lib/papers";
+
+const heroTags = ["iPhone app", "Product design", "SwiftUI", "AI capture", "Design system"];
+
+const fourWays = [
+  {
+    img: "/redesign/gift-spot/step-save-app.png",
+    alt: "Gift Spot iOS Share Sheet saving a TikTok directly to a shelf",
+    name: "Save it from another app",
+    text: "Share a TikTok, YouTube Short or Instagram Reel without leaving the app.",
+  },
+  {
+    img: "/redesign/gift-spot/step-paste-link.png",
+    alt: "Gift Spot Add a gift sheet after pasting a link",
+    name: "Paste a link",
+    text: "The photo, name, store and price fill in on their own. AI shortens the name if it’s too long.",
+  },
+  {
+    img: "/redesign/gift-spot/step-take-picture.png",
+    alt: "Gift Spot in-app camera scanning a product in a store",
+    name: "Take a picture",
+    text: "Take a picture in the store or on the go. AI names what it sees and adds details from the picture, so it never makes anything up.",
+  },
+  {
+    img: "/redesign/gift-spot/step-type-it.png",
+    alt: "Gift Spot manual Type it screen for Pickleball lessons",
+    name: "Type it in",
+    text: "If it’s just an idea in your head, type it out and save it for later.",
+  },
+];
+
+const saveAndForget = [
+  {
+    img: "/redesign/gift-spot/step-sort-later.png",
+    alt: "Gift Spot To file inbox with one-tap shelf suggestions",
+    name: "Sort it out later",
+    text: "No time to pick a person? It waits in To file, and one tap puts it on the right shelf.",
+  },
+  {
+    img: "/redesign/gift-spot/step-waits-shelf.png",
+    alt: "Gift Spot Mom’s shelf showing dates, notes, and gift ideas",
+    name: "It waits on their shelf",
+    text: "Everyone you buy for has one, with their dates and your notes.",
+  },
+  {
+    img: "/redesign/gift-spot/step-add-dates.png",
+    alt: "Gift Spot Add a date sheet for Kim’s birthday",
+    name: "Add their dates",
+    text: "Birthdays, anniversaries, or a day of their own. Holidays are already in there.",
+  },
+  {
+    img: "/redesign/gift-spot/step-reminds-you.png",
+    alt: "Gift Spot custom reminder schedule sheet for Mom",
+    name: "It reminds you",
+    text: "Add a bunch and set them however you like, for everyone or just for Mom.",
+  },
+];
+
+const paperColors = [
+  { name: "Coral", hex: "#FF7A66", selected: true },
+  { name: "Orange", hex: "#FF9F40", selected: false },
+  { name: "Sunflower", hex: "#FFC21F", selected: false },
+  { name: "Green", hex: "#6CCB5F", selected: false },
+  { name: "Teal", hex: "#22C3B0", selected: false },
+  { name: "Blue", hex: "#62A9FF", selected: false },
+  { name: "Violet", hex: "#A98BFF", selected: false },
+  { name: "Pink", hex: "#FF7DB8", selected: false },
+];
+
+const paperPatternKinds: Array<{ kind: PaperKind; selected: boolean; tile: number }> = [
+  { kind: "dots", selected: true, tile: 14 },
+  { kind: "zigzags", selected: false, tile: 16 },
+  { kind: "stripes", selected: false, tile: 12 },
+  { kind: "plus signs", selected: false, tile: 14 },
+  { kind: "gingham", selected: false, tile: 16 },
+  { kind: "scales", selected: false, tile: 16 },
+  { kind: "sprinkles", selected: false, tile: 24 },
+  { kind: "flowers", selected: false, tile: 22 },
+];
+
+const paperRows: Array<{
+  initial: string;
+  name: string;
+  bg: string;
+  accent: string;
+  patternKind: PaperKind;
+  patternColor: string;
+  tile: number;
+  dateBg: string;
+  dateText: string;
+  dateLabel: string;
+  hasCheck: boolean;
+}> = [
+  {
+    initial: "M",
+    name: "Mom",
+    bg: "#FFB5A7",
+    accent: "#FF7A66",
+    patternKind: "dots",
+    patternColor: "#C54535",
+    tile: 32.4,
+    dateBg: "#FF7A66",
+    dateText: "#2A1220",
+    dateLabel: "Birthday today",
+    hasCheck: true,
+  },
+  {
+    initial: "D",
+    name: "Dad",
+    bg: "#FFC27F",
+    accent: "#FF9F40",
+    patternKind: "zigzags",
+    patternColor: "#C06612",
+    tile: 32.4,
+    dateBg: "#FFC27F",
+    dateText: "#6A3300",
+    dateLabel: "Birthday tomorrow",
+    hasCheck: false,
+  },
+  {
+    initial: "P",
+    name: "Priya",
+    bg: "#FFD65C",
+    accent: "#FFC21F",
+    patternKind: "stripes",
+    patternColor: "#A06A10",
+    tile: 29.7,
+    dateBg: "#FFD65C",
+    dateText: "#5E4000",
+    dateLabel: "Housewarming in 11 days",
+    hasCheck: false,
+  },
+  {
+    initial: "A",
+    name: "Aiko",
+    bg: "#C9B8FF",
+    accent: "#A98BFF",
+    patternKind: "sprinkles",
+    patternColor: "#7958C7",
+    tile: 54,
+    dateBg: "#C9B8FF",
+    dateText: "#3F2391",
+    dateLabel: "Christmas in 1 month",
+    hasCheck: false,
+  },
+  {
+    initial: "N",
+    name: "Noah",
+    bg: "#FFADD0",
+    accent: "#FF7DB8",
+    patternKind: "flowers",
+    patternColor: "#D65894",
+    tile: 48.6,
+    dateBg: "#FFADD0",
+    dateText: "#7A1148",
+    dateLabel: "Graduation in 1 month",
+    hasCheck: false,
+  },
+  {
+    initial: "K",
+    name: "Kim",
+    bg: "#7FE0D1",
+    accent: "#22C3B0",
+    patternKind: "gingham",
+    patternColor: "#128275",
+    tile: 37.8,
+    dateBg: "#7FE0D1",
+    dateText: "#0B4A45",
+    dateLabel: "+ Add a date",
+    hasCheck: false,
+  },
+];
+
+const paperCloseups = [
+  {
+    img: "/redesign/gift-spot/closeup-tape.png",
+    alt: "Bought tape sticker angled across a record player gift photo",
+    text: "Tape marks what’s already bought. It’s a fun way to make sure you don’t buy it twice.",
+  },
+  {
+    img: "/redesign/gift-spot/closeup-wrapped.png",
+    alt: "Teal gingham wrapped present placeholder card",
+    text: "No photo? It stays wrapped, so a shelf never has an empty gray box.",
+  },
+  {
+    img: "/redesign/gift-spot/closeup-ribbon.png",
+    alt: "Gift Spot reminders hanging on a vertical ribbon for November",
+    text: "Reminders hang on one ribbon, with a tag for every date.",
+  },
+];
+
+const reasons = [
+  {
+    heading: "I start with the exact person",
+    text: "Who it’s for decides how it looks. Gift Spot is for people who love giving gifts, from a grandparent buying for the whole family to someone in their twenties saving ideas on TikTok. I build for their taste, not my own.",
+  },
+  {
+    heading: "When I’m torn, I ask one question",
+    text: "Would someone know it’s Gift Spot from a screenshot? If yes, like the paper, the tags and the tape, I design it from scratch. If not, like menus, sheets and date pickers, I use Apple’s, because people already know how those work.",
+  },
+  {
+    heading: "When I hit a road bump, I set a rule",
+    text: "This much pattern can take over, and the gifts should come first. So I decided where it gets to be loud. It’s faint on a shelf, stronger at the top of someone’s page, and full strength on a wrapped gift or when you give one. It never sits behind words.",
+  },
+];
+
+// Precompute SVG pattern paths for wrapping-paper surfaces
+const momOffsetDots = generatePaperPaths("dots", "#C54535", 330, 688, 24);
+const priyaCardStripes = generatePaperPaths("stripes", "#A06A10", 268, 420, 33);
+const priyaTopEdge = generateSawtoothEdge(268, 12.18, 6.5, "top");
+const priyaBottomEdge = generateSawtoothEdge(268, 12.18, 6.5, "bottom");
+const rowTopEdge = generateSawtoothEdge(636, 12, 6.5, "top");
+const rowBottomEdge = generateSawtoothEdge(636, 12, 6.5, "bottom");
+---
+
+<RedesignLayout
+  title="Gift Spot — Myles Lane"
+  description="An easier way to always have a gift ready. Save something when you see it, and the app remembers who it’s for and when to give it."
+  extraFonts={["gift"]}
+>
+  <!-- HERO -->
+  <section class="gs-hero">
+    <div class="gs-hero-inner page-shell">
+      <div class="gs-hero-left">
+        <h1 class="gs-page-title ink-large">
+          <span class="title-desktop">Gift<br />Spot</span>
+          <span class="title-phone">Gift Spot</span>
+        </h1>
+        <div class="gs-date">2027</div>
+      </div>
+
+      <p class="t-intro gs-intro-1 gs-intro-1--phone">
+        An easier way to always have a gift ready. Save something when you see it, and the app
+        remembers who it’s for and when to give it.
+      </p>
+
+      <div class="gs-hero-phone-col">
+        <div class="gs-hero-phone-stage">
+          <!-- Mom's paper polka-dot offset behind the phone -->
+          <div class="mom-paper-offset" aria-hidden="true">
+            <svg viewBox="0 0 330 688" preserveAspectRatio="none" width="100%" height="100%">
+              {momOffsetDots.map((p) => (
+                <path d={p.d} fill={p.fill} />
+              ))}
+            </svg>
+          </div>
+          <img
+            src="/redesign/gift-spot/hero-home.png"
+            alt="Gift Spot home screen showing Dad, Mom, and Priya gift shelves"
+            class="gs-hero-phone"
+            width="330"
+            height="688"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+
+      <div class="gs-hero-right">
+        <div class="gs-intro-stack">
+          <p class="t-intro gs-intro-1 gs-intro-1--desktop">
+            An easier way to always have a gift ready. Save something when you see it, and the app
+            remembers who it’s for and when to give it.
+          </p>
+          <p class="t-intro gs-intro-2">
+            I designed every screen and directed AI to write the code.
+          </p>
+        </div>
+
+        <div class="tag-list gs-hero-tags">
+          {heroTags.map((tag) => (
+            <Tag label={tag} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR WAYS TO SAVE A GIFT -->
+  <section class="gs-section gs-four-ways">
+    <div class="gs-section-inner page-shell">
+      <div class="section-header gs-header-narrow">
+        <h2 class="t-section-title ink-title">
+          <span class="h-desktop">Four ways to save a gift</span>
+          <span class="h-phone">Four ways to<br />save a gift</span>
+        </h2>
+        <p class="t-intro gs-header-intro">
+          Gift ideas show up everywhere: on TikTok, in a store, in the middle of a conversation.
+          Save one before you forget it.
+        </p>
+      </div>
+
+      <div class="gs-steps-grid gs-steps-grid--phone-left">
+        {fourWays.map((step) => (
+          <div class="gs-step">
+            <div class="gs-step-phone-wrap">
+              <img
+                src={step.img}
+                alt={step.alt}
+                class="gs-step-phone device-shadow"
+                loading="lazy"
+              />
+            </div>
+            <div class="gs-step-words">
+              <h3 class="t-step-name">{step.name}</h3>
+              <p class="t-caption">{step.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVE IT AND FORGET IT -->
+  <section class="gs-section gs-save-forget">
+    <div class="gs-section-inner page-shell">
+      <div class="section-header gs-header-narrow">
+        <h2 class="t-section-title ink-title">
+          <span class="h-desktop">Save it and forget it</span>
+          <span class="h-phone">Save it and<br />forget it</span>
+        </h2>
+        <p class="t-intro">Once it’s saved, the app does the remembering.</p>
+      </div>
+
+      <div class="gs-steps-grid gs-steps-grid--phone-right">
+        {saveAndForget.map((step) => (
+          <div class="gs-step">
+            <div class="gs-step-phone-wrap">
+              <img
+                src={step.img}
+                alt={step.alt}
+                class="gs-step-phone device-shadow"
+                loading="lazy"
+              />
+            </div>
+            <div class="gs-step-words">
+              <h3 class="t-step-name">{step.name}</h3>
+              <p class="t-caption">{step.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EVERYONE GETS THEIR OWN PAPER -->
+  <section class="gs-section gs-paper-section">
+    <div class="gs-paper-inner page-shell">
+      <!-- Part 1: Why paper + 64 swatches + 6 scalloped paper rows -->
+      <div class="gs-why-paper">
+        <div class="gs-paper-left">
+          <h2 class="t-section-title ink-title">
+            Everyone gets<br />their own paper
+          </h2>
+          <div class="gs-paper-copy">
+            <p class="t-body">
+              After researching who would most likely use this app, I knew they’d want something
+              more fun and colorful than the muted, minimalist style most apps use today. So the
+              design goes all in on color, and you can customize the pattern so it feels personal to
+              each person.
+            </p>
+            <p class="t-body">
+              Eight colors and eight patterns make 64 papers. Each new person gets one nobody else
+              has, so you can find them before you’ve read their name.
+            </p>
+          </div>
+
+          <!-- Static 8 colors + 8 patterns picker (exact canvas visual) -->
+          <div class="paper-picker" aria-hidden="true">
+            <div class="picker-colors">
+              {paperColors.map((c) => (
+                <div class={`picker-color-slot ${c.selected ? "is-selected" : ""}`}>
+                  {c.selected && <span class="picker-color-ring"></span>}
+                  <span class="picker-color-dot" style={`background:${c.hex}`}></span>
+                  {c.selected && (
+                    <svg class="picker-check" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M5.5 12.5l4.2 4.2 8.8-8.8"
+                        stroke="#2A1220"
+                        stroke-width="2.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div class="picker-patterns">
+              {paperPatternKinds.map((pat) => {
+                const paths = generatePaperPaths(pat.kind, "#C54535", 46, 46, pat.tile);
+                return (
+                  <div class={`picker-pattern-slot ${pat.selected ? "is-selected" : ""}`}>
+                    <div class="picker-pattern-tile">
+                      <svg viewBox="0 0 46 46" width="100%" height="100%" opacity="0.34">
+                        {paths.map((p) => (
+                          <path
+                            d={p.d}
+                            fill={p.fill ?? "none"}
+                            stroke={p.stroke ?? "none"}
+                            stroke-width={p.strokeWidth}
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            opacity={p.opacity}
+                          />
+                        ))}
+                      </svg>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 live scalloped wrapping-paper rows -->
+        <div class="six-papers">
+          {paperRows.map((row) => {
+            const patPaths = generatePaperPaths(row.patternKind, row.patternColor, 636, 88, row.tile);
+            return (
+              <div class="paper-row" style={`background:${row.bg}`}>
+                <svg
+                  class="paper-row-pattern"
+                  viewBox="0 0 636 88"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  {patPaths.map((p) => (
+                    <path
+                      d={p.d}
+                      fill={p.fill ?? "none"}
+                      stroke={p.stroke ?? "none"}
+                      stroke-width={p.strokeWidth}
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      opacity={p.opacity}
+                    />
+                  ))}
+                </svg>
+
+                <svg
+                  class="paper-cut paper-cut--top"
+                  viewBox="0 0 636 6.5"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d={rowTopEdge} fill="#FFFFFF" />
+                </svg>
+                <svg
+                  class="paper-cut paper-cut--bottom"
+                  viewBox="0 0 636 6.5"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d={rowBottomEdge} fill="#FFFFFF" />
+                </svg>
+
+                <div class="paper-row-content">
+                  <div class="paper-name-tag">
+                    <svg class="paper-tag-end" viewBox="0 0 18 44" aria-hidden="true">
+                      <path
+                        d="M18 0h-3.5q-2.1 0-3.6 1.5l-9.4 9.4q-1.5 1.5-1.5 3.6v15q0 2.1 1.5 3.6l9.4 9.4q1.5 1.5 3.6 1.5h3.5z m-2.5 22a5 5 0 1 0-10 0 5 5 0 1 0 10 0z"
+                        fill="#FFFFFF"
+                        fill-rule="evenodd"
+                      />
+                    </svg>
+                    <div class="paper-tag-body">
+                      <span class="paper-initial" style={`background:${row.accent}`}>{row.initial}</span>
+                      <span class="paper-person">{row.name}</span>
+                    </div>
+                  </div>
+
+                  <div class="paper-date-pill" style={`background:${row.dateBg}; color:${row.dateText}`}>
+                    {row.hasCheck && (
+                      <svg class="paper-date-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M5.5 12.5l4.2 4.2 8.8-8.8"
+                          stroke="currentColor"
+                          stroke-width="2.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
+                    <span>{row.dateLabel}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Part 2: Paper up close (3 framed close-ups) -->
+      <div class="gs-closeups-grid">
+        {paperCloseups.map((item) => (
+          <figure class="gs-closeup">
+            <img src={item.img} alt={item.alt} class="gs-closeup-img" loading="lazy" />
+            <figcaption class="t-caption gs-closeup-cap">{item.text}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <!-- Part 3: Then you give it (with live WebGL confetti bursting between phone bg and Given! fg) -->
+      <div class="gs-given-moment">
+        <div class="gs-given-title-phone">
+          <h3 class="t-section-title--small ink-title">Then you give it</h3>
+          <p class="t-body">
+            Mark a gift as given and their paper takes over the whole screen, with the gift in the
+            middle and confetti flying out from behind it.
+          </p>
+        </div>
+
+        <div class="gs-given-visual">
+          <div class="gs-given-stage">
+            <!-- Mom's paper polka-dot offset behind the phone -->
+            <div class="given-paper-offset" aria-hidden="true">
+              <svg viewBox="0 0 330 688" preserveAspectRatio="none" width="100%" height="100%">
+                {momOffsetDots.map((p) => (
+                  <path d={p.d} fill={p.fill} />
+                ))}
+              </svg>
+            </div>
+            <!-- Phone frame + coral dotted background screen (BEHIND confetti) -->
+            <img
+              src="/redesign/gift-spot/given-phone-bg.png"
+              alt=""
+              aria-hidden="true"
+              class="given-phone-bg"
+              loading="lazy"
+            />
+            <!-- Live WebGL confetti.glsl bursting out from behind the gift card -->
+            <div class="given-confetti-wrap">
+              <ConfettiCanvas />
+            </div>
+            <!-- Tilted linen apron photo + check + Given! + Done + Undo (IN FRONT OF confetti) -->
+            <img
+              src="/redesign/gift-spot/given-phone-fg.png"
+              alt="Gift Spot Given celebration screen for Linen apron for Mom’s birthday with flying confetti"
+              class="given-phone-fg"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="gs-given-copy">
+          <h3 class="t-section-title--small ink-title gs-given-title-desktop">Then you give it</h3>
+          <div class="gs-given-paragraphs">
+            <p class="t-body gs-given-p1-desktop">
+              Mark a gift as given and their paper takes over the whole screen, with the gift in the
+              middle and confetti flying out from behind it.
+            </p>
+            <p class="t-body">
+              Saving and filing are quick and quiet, so this gets to feel like a celebration. The
+              gift then moves to Given on their shelf, so you never give the same thing twice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAMES THAT FIT -->
+  <section class="gs-section gs-names-section">
+    <div class="gs-names-inner page-shell">
+      <div class="gs-names-about">
+        <h2 class="t-section-title ink-title">Names that fit</h2>
+        <p class="t-body gs-names-p">
+          Shops write names for search, not for people. A card has room for two lines, so AI trims
+          the name to the few words you’d use yourself. One TikTok Shop listing went from 209
+          characters to “Gold Metal Sword Bookmarks.”
+        </p>
+      </div>
+
+      <div class="gs-names-demo">
+        <div class="names-shop-col">
+          <div class="names-col-label">In the shop</div>
+          <p class="names-listing">
+            Hand-Thrown Speckled <strong>Stoneware Pour-Over</strong> Coffee <strong>Set</strong> with
+            Mug, Ceramic Dripper, Reusable Steel Filter &amp; Walnut Stand, Gift for Coffee Lovers,
+            Brides, Housewarming, Mother’s Day, Barista Kitchen Decor, Dishwasher Safe
+          </p>
+        </div>
+
+        <!-- Desktop curved arrow pointing right to the Gift Spot card -->
+        <svg
+          class="names-arrow-desktop ink-line"
+          viewBox="-8 -8 276 88"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6c10 46 74 56 130 48 42-6 78-10 118-6m-18-17l19 17-21 15"
+            stroke="#17243F"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <!-- Phone tall swooping arrow pointing down-right into the Gift Spot card -->
+        <svg
+          class="names-arrow-phone ink-line"
+          viewBox="-8 -8 92 412"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M34 6c-14 64-28 134-26 208 2 78 18 158 60 170m-14.7-16.3l14.7 16.3-21.1 6.1"
+            stroke="#17243F"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <div class="names-card-col">
+          <div class="names-col-label">In Gift Spot</div>
+          <div class="priya-paper-card">
+            <svg
+              class="priya-stripes"
+              viewBox="0 0 268 420"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {priyaCardStripes.map((p) => (
+                <path d={p.d} fill={p.fill} />
+              ))}
+            </svg>
+            <svg
+              class="paper-cut paper-cut--top"
+              viewBox="0 0 268 6.5"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d={priyaTopEdge} fill="#FFFFFF" />
+            </svg>
+            <svg
+              class="paper-cut paper-cut--bottom"
+              viewBox="0 0 268 6.5"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d={priyaBottomEdge} fill="#FFFFFF" />
+            </svg>
+            <img
+              src="/redesign/gift-spot/pour-over-card.png"
+              alt="Gift Spot card showing Stoneware pour-over set, Fieldhouse · $48"
+              class="pour-over-img"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY I BUILT IT THIS WAY -->
+  <section class="gs-section gs-reasons-section">
+    <div class="gs-reasons-inner page-shell">
+      <h2 class="t-section-title ink-title">
+        <span class="h-desktop">Why I built it this way</span>
+        <span class="h-phone">Why I built it<br />this way</span>
+      </h2>
+
+      <div class="gs-reasons-grid">
+        {reasons.map((item) => (
+          <div class="gs-reason">
+            <svg
+              class="reason-rule ink-line"
+              viewBox="0 -5 416 14"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 3c88-1.2 188 1 412-0.4"
+                stroke="#17243F"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div class="gs-reason-words">
+              <h3 class="t-heading">{item.heading}</h3>
+              <p class="t-body">{item.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT PROJECT -->
+  <NextProject
+    title="Uptown Trolley"
+    href="/work/uptown-trolley"
+    description="A free app for catching Dallas’s trolley. It follows Apple’s own guidelines and puts all the important info up front."
+    inProgress={true}
+    variant="trolley"
+  />
+</RedesignLayout>
+
+<style>
+  .h-phone,
+  .title-phone {
+    display: none;
+  }
+
+  /* ================= HERO ================= */
+  .gs-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 440fr) auto minmax(0, 402fr);
+    column-gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+    min-height: 791px;
+    padding-top: 27px;
+    padding-bottom: 56px;
+  }
+
+  .gs-hero-left {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+  }
+
+  .gs-page-title {
+    margin: 0;
+    font-size: clamp(96px, 12.64vw, 182px);
+    font-weight: 900;
+    line-height: 0.88;
+    color: var(--navy);
+  }
+
+  .gs-date {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: 0.2px;
+    color: var(--navy);
+  }
+
+  .gs-intro-1--phone {
+    display: none;
+  }
+
+  .gs-hero-phone-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .gs-hero-phone-stage {
+    position: relative;
+    width: clamp(260px, 22.9vw, 330px);
+  }
+
+  .mom-paper-offset {
+    position: absolute;
+    inset: 0;
+    transform: translate(20px, 18px);
+    background: #ff7a66;
+    border-radius: 59.7px;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .gs-hero-phone {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+  }
+
+  .gs-hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 29px;
+  }
+
+  .gs-intro-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .gs-hero-tags {
+    max-width: 360px;
+  }
+
+  /* ================= 4-STEP PHONE SECTIONS ================= */
+  .gs-four-ways .gs-section-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section);
+    padding-top: 72px;
+    padding-bottom: 96px;
+  }
+
+  .gs-save-forget .gs-section-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section);
+    padding-top: 56px;
+    padding-bottom: 96px;
+  }
+
+  .gs-header-narrow {
+    max-width: 716px;
+  }
+
+  .gs-header-intro {
+    max-width: 620px;
+  }
+
+  .gs-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 264px));
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .gs-step {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .gs-step-phone {
+    width: 100%;
+    height: auto;
+  }
+
+  .gs-step-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-caption);
+  }
+
+  /* ================= EVERYONE GETS THEIR OWN PAPER ================= */
+  .gs-paper-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+    padding-top: 72px;
+    padding-bottom: 104px;
+  }
+
+  .gs-why-paper {
+    display: grid;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 636fr);
+    column-gap: clamp(40px, 9.44vw, 136px);
+    align-items: center;
+  }
+
+  .gs-paper-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .gs-paper-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+  }
+
+  /* 8 colors + 8 patterns picker */
+  .paper-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 12px;
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .picker-colors,
+  .picker-patterns {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+
+  .picker-color-slot {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .picker-color-ring {
+    position: absolute;
+    inset: 0;
+    border: 2.5px solid var(--gift-ink);
+    border-radius: 50%;
+  }
+
+  .picker-color-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+  }
+
+  .picker-check {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+  }
+
+  .picker-pattern-slot {
+    position: relative;
+    width: 100%;
+    max-width: 52px;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    padding: 3px;
+    border-radius: 15px;
+    display: flex;
+  }
+
+  .picker-pattern-slot.is-selected {
+    padding: 5px;
+    box-shadow: inset 0 0 0 2.5px var(--gift-ink);
+  }
+
+  .picker-pattern-tile {
+    width: 100%;
+    height: 100%;
+    background: #ffb5a7;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .picker-pattern-slot.is-selected .picker-pattern-tile {
+    border-radius: 9px;
+  }
+
+  /* Six scalloped paper rows */
+  .six-papers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .paper-row {
+    position: relative;
+    height: 88px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .paper-row-pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .paper-cut {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 6.5px;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .paper-cut--top {
+    top: -0.5px;
+  }
+
+  .paper-cut--bottom {
+    bottom: -0.5px;
+  }
+
+  .paper-row-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 0 28px 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .paper-name-tag {
+    display: flex;
+    align-items: stretch;
+    height: 59px;
+    flex-shrink: 0;
+  }
+
+  .paper-tag-end {
+    width: 24.3px;
+    height: 59px;
+    margin-right: -1px;
+    flex-shrink: 0;
+  }
+
+  .paper-tag-body {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #ffffff;
+    border-radius: 0 13.5px 13.5px 0;
+    padding: 0 17px 0 3px;
+  }
+
+  .paper-initial {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-gift);
+    font-size: 23px;
+    line-height: 1;
+    color: var(--gift-ink);
+  }
+
+  .paper-person {
+    font-family: var(--font-gift);
+    font-size: 29.5px;
+    line-height: 1.2;
+    color: var(--gift-ink);
+  }
+
+  .paper-date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 43px;
+    padding: 0 17px;
+    border-radius: 22px;
+    box-shadow: 0 0 0 4px #ffffff;
+    font-family: var(--font-app-ui);
+    font-size: 17.5px;
+    font-weight: 600;
+    letter-spacing: -0.1px;
+    white-space: nowrap;
+  }
+
+  .paper-date-check {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Paper up close */
+  .gs-closeups-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-columns);
+  }
+
+  .gs-closeup {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-picture);
+  }
+
+  .gs-closeup-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .gs-closeup-cap {
+    max-width: 372px;
+  }
+
+  /* Then you give it (with layered confetti) */
+  .gs-given-moment {
+    display: grid;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 636fr);
+    column-gap: clamp(40px, 9.44vw, 136px);
+    align-items: center;
+    min-height: 706px;
+  }
+
+  .gs-given-title-phone {
+    display: none;
+  }
+
+  .gs-given-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .gs-given-stage {
+    position: relative;
+    width: 330px;
+    aspect-ratio: 330 / 688;
+  }
+
+  .given-paper-offset {
+    position: absolute;
+    inset: 0;
+    transform: translate(20px, 18px);
+    background: #ff7a66;
+    border-radius: 59.7px;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .given-phone-bg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+  }
+
+  .given-confetti-wrap {
+    /* Centered over the phone and spilling outward symmetrically (724x820 over 330x688) */
+    position: absolute;
+    left: -59.7%;
+    top: -8.7%;
+    width: 219.4%;
+    height: 119.2%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .given-phone-fg {
+    /* Exact screen rect inside XL iPhone bezel: x=12.29/330, y=12.29/688, w=305.43/330, h=663.51/688 */
+    position: absolute;
+    left: 3.72%;
+    top: 1.79%;
+    width: 92.55%;
+    height: 96.44%;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .gs-given-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+  }
+
+  .gs-given-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ================= NAMES THAT FIT ================= */
+  .gs-names-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 636fr);
+    column-gap: clamp(40px, 9.44vw, 136px);
+    align-items: center;
+    padding-top: 24px;
+    padding-bottom: 104px;
+  }
+
+  .gs-names-about {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .gs-names-p {
+    max-width: 500px;
+  }
+
+  .gs-names-demo {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 273px) 1fr 268px;
+    align-items: start;
+    min-height: 458px;
+  }
+
+  .names-shop-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .names-col-label {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--navy);
+  }
+
+  .names-listing {
+    margin: 0;
+    font-size: var(--text-listing);
+    font-weight: 500;
+    line-height: 1.63;
+    color: var(--navy-faint);
+  }
+
+  .names-listing strong {
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .names-arrow-desktop {
+    position: absolute;
+    left: 14.5%;
+    top: 326px;
+    width: 260px;
+    height: 72px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .names-arrow-phone {
+    display: none;
+  }
+
+  .names-card-col {
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .priya-paper-card {
+    position: relative;
+    width: 268px;
+    height: 420px;
+    background: #ffd65c;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .priya-stripes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .pour-over-img {
+    position: relative;
+    z-index: 2;
+    width: 216px;
+    height: 349px;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  /* ================= WHY I BUILT IT THIS WAY ================= */
+  .gs-reasons-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    padding-top: 88px;
+    padding-bottom: 112px;
+  }
+
+  .gs-reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-columns);
+  }
+
+  .gs-reason {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .reason-rule {
+    width: 100%;
+    height: 12px;
+    overflow: visible;
+  }
+
+  .gs-reason-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-heading);
+    max-width: 384px;
+  }
+
+  /* ================= PHONE LAYOUT (<= 860px, DRAWN AT 402px) ================= */
+  @media (max-width: 860px) {
+    .h-desktop,
+    .title-desktop {
+      display: none;
+    }
+
+    .h-phone,
+    .title-phone {
+      display: inline;
+    }
+
+    .gs-hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+      padding-top: 19px;
+      padding-bottom: 96px;
+      gap: 0;
+    }
+
+    .gs-hero-left {
+      gap: 11px;
+    }
+
+    .gs-page-title {
+      font-size: clamp(64px, 19.9vw, 80px);
+    }
+
+    .gs-date {
+      font-size: 20px;
+    }
+
+    .gs-intro-1--desktop {
+      display: none;
+    }
+
+    .gs-intro-1--phone {
+      display: block;
+      margin-top: 12px;
+    }
+
+    .gs-hero-phone-col {
+      margin-top: 32px;
+      margin-bottom: 54px;
+    }
+
+    .gs-hero-phone-stage {
+      width: min(330px, calc(100% - 24px));
+      margin-right: 16px;
+    }
+
+    .gs-hero-right {
+      gap: 24px;
+    }
+
+    .gs-four-ways .gs-section-inner,
+    .gs-save-forget .gs-section-inner {
+      padding-top: 0;
+      padding-bottom: 96px;
+      gap: 36px;
+    }
+
+    .gs-steps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .gs-step {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .gs-steps-grid--phone-right .gs-step {
+      flex-direction: row-reverse;
+    }
+
+    .gs-step-phone-wrap {
+      width: 172px;
+      flex-shrink: 0;
+    }
+
+    .gs-step-words {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .gs-paper-inner {
+      padding-top: 0;
+      padding-bottom: 96px;
+      gap: 64px;
+    }
+
+    .gs-why-paper {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 28px;
+    }
+
+    .gs-paper-left {
+      gap: 16px;
+    }
+
+    .paper-picker {
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .picker-color-slot {
+      width: 34px;
+      height: 34px;
+    }
+
+    .picker-color-dot {
+      width: 26px;
+      height: 26px;
+    }
+
+    .picker-check {
+      width: 15px;
+      height: 15px;
+    }
+
+    .picker-colors,
+    .picker-patterns {
+      gap: 6px;
+    }
+
+    .paper-row {
+      height: 66px;
+    }
+
+    .paper-cut {
+      height: 4.8px;
+    }
+
+    .paper-row-content {
+      padding: 0 14px;
+    }
+
+    .paper-name-tag {
+      height: 43px;
+    }
+
+    .paper-tag-end {
+      width: 17.7px;
+      height: 43px;
+    }
+
+    .paper-tag-body {
+      gap: 8px;
+      border-radius: 0 10px 10px 0;
+      padding: 0 12px 0 2px;
+    }
+
+    .paper-initial {
+      width: 31px;
+      height: 31px;
+      font-size: 16.5px;
+    }
+
+    .paper-person {
+      font-size: 21px;
+    }
+
+    .paper-date-pill {
+      height: 31px;
+      padding: 0 12px;
+      box-shadow: 0 0 0 2.9px #ffffff;
+      font-size: 12.5px;
+      gap: 4px;
+    }
+
+    .paper-date-check {
+      width: 13px;
+      height: 13px;
+    }
+
+    .gs-closeups-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .gs-given-moment {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+      gap: 14px;
+    }
+
+    .gs-given-title-phone {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gs-given-title-desktop,
+    .gs-given-p1-desktop {
+      display: none;
+    }
+
+    .gs-given-visual {
+      padding: 34px 0 42px;
+    }
+
+    .gs-given-stage {
+      width: min(296px, calc(100% - 36px));
+      margin-right: 12px;
+    }
+
+    .given-confetti-wrap {
+      left: -32%;
+      top: -10%;
+      width: 164%;
+      height: 120%;
+    }
+
+    .gs-names-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 40px;
+      padding-top: 0;
+      padding-bottom: 96px;
+    }
+
+    .gs-names-about {
+      gap: 12px;
+    }
+
+    .gs-names-demo {
+      display: block;
+      min-height: 0;
+    }
+
+    .names-shop-col {
+      max-width: 260px;
+    }
+
+    .names-arrow-desktop {
+      display: none;
+    }
+
+    .names-arrow-phone {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 300px;
+      width: 82px;
+      height: 396px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .names-card-col {
+      margin-top: 36px;
+      margin-left: auto;
+      width: 268px;
+    }
+
+    .gs-reasons-inner {
+      padding-top: 0;
+      padding-bottom: 96px;
+      gap: 36px;
+    }
+
+    .gs-reasons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .gs-reason {
+      gap: 18px;
+    }
+  }
+</style>

@@ -1,0 +1,357 @@
+---
+// Rolling multilingual greeting bubble matching "Greeting bubble – how it changes" (Nki8d)
+// Always starts with "Hi, I’m Myles", rolls up to the next greeting while smoothly
+// animating width, and automatically filters to greetings that fit within the page margin.
+---
+
+<div class="greeting-bubble" data-greeting-bubble>
+  <div class="bubble-shell" data-bubble-shell>
+    <!-- Offset terracotta shadow behind pill + tail -->
+    <div class="bubble-shade" aria-hidden="true"></div>
+    <svg class="bubble-tail-shade bubble-tail--desktop" viewBox="-14 67 78 35" fill="none" aria-hidden="true">
+      <path d="M62 68c-18 18-48 30-76 32 20-10 32-22 36-32.3z" fill="#E78457" />
+    </svg>
+    <svg class="bubble-tail-shade bubble-tail--phone" viewBox="-10 71 60 26" fill="none" aria-hidden="true">
+      <path d="M46 72c-14 13-36 21.5-56 23 14-7 23-16 26-23.4z" fill="#E78457" />
+    </svg>
+
+    <!-- Hand-inked navy pill body + tail -->
+    <div class="bubble-ink-body" aria-hidden="true"></div>
+    <svg class="bubble-tail-ink bubble-tail--desktop" viewBox="-14 67 78 35" fill="none" aria-hidden="true">
+      <path
+        d="M62 68c-18 18-48 30-76 32 20-10 32-22 36-32.3z"
+        fill="#17243F"
+        stroke="#17243F"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <svg class="bubble-tail-ink bubble-tail--phone" viewBox="-10 71 60 26" fill="none" aria-hidden="true">
+      <path
+        d="M46 72c-14 13-36 21.5-56 23 14-7 23-16 26-23.4z"
+        fill="#17243F"
+        stroke="#17243F"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <!-- Clipped viewport for the rolling greeting text -->
+    <div class="bubble-text-clip" aria-live="off">
+      <span class="bubble-text bubble-text--current" data-greeting-current>
+        <span class="greeting-d">Hi, I’m Myles</span>
+        <span class="greeting-p">Hi,<br />I’m Myles</span>
+      </span>
+      <span class="bubble-text bubble-text--next" data-greeting-next aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const GREETINGS = [
+    { desktop: "Hi, I’m Myles", phone: "Hi,\nI’m Myles" },
+    { desktop: "Hola, soy Myles", phone: "Hola,\nsoy Myles" },
+    { desktop: "Bonjour, je suis Myles", phone: "Bonjour,\nje suis Myles" },
+    { desktop: "Olá, eu sou o Myles", phone: "Olá, eu\nsou o Myles" },
+    { desktop: "Ciao, sono Myles", phone: "Ciao,\nsono Myles" },
+    { desktop: "Hallo, ich bin Myles", phone: "Hallo,\nich bin Myles" },
+    { desktop: "こんにちは、Myles です", phone: "こんにちは、\nMyles です" },
+    { desktop: "안녕, 나는 Myles", phone: "안녕,\n나는 Myles" },
+    { desktop: "Привет, я Myles", phone: "Привет,\nя Myles" },
+    { desktop: "नमस्ते, मैं Myles", phone: "नमस्ते,\nमैं Myles" },
+  ];
+
+  function initGreetingBubble() {
+    const root = document.querySelector("[data-greeting-bubble]") as HTMLElement | null;
+    if (!root) return;
+    const shell = root.querySelector("[data-bubble-shell]") as HTMLElement | null;
+    const currentEl = root.querySelector("[data-greeting-current]") as HTMLElement | null;
+    const nextEl = root.querySelector("[data-greeting-next]") as HTMLElement | null;
+    if (!shell || !currentEl || !nextEl) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const phoneQuery = window.matchMedia("(max-width: 860px)");
+
+    // Off-screen measurer matching the exact bubble text styles
+    const measurer = document.createElement("span");
+    measurer.style.position = "fixed";
+    measurer.style.visibility = "hidden";
+    measurer.style.pointerEvents = "none";
+    measurer.style.top = "-9999px";
+    measurer.style.left = "-9999px";
+    measurer.style.whiteSpace = "pre";
+    measurer.style.fontFamily = "var(--font-main)";
+    measurer.style.fontWeight = "800";
+    document.body.appendChild(measurer);
+
+    type MeasuredItem = { text: string; width: number };
+    let activeList: MeasuredItem[] = [];
+    let index = 0;
+    let timerId: number | null = null;
+    let swapTimeout: number | null = null;
+
+    function getMaxAvailableWidth(): number {
+      const isPhone = phoneQuery.matches;
+      const pageMargin = isPhone ? 24 : Math.min(64, Math.max(24, window.innerWidth * 0.0444));
+      const rect = root!.getBoundingClientRect();
+      // Right edge of page container (capped at 1440px centered)
+      const containerRight =
+        window.innerWidth > 1440
+          ? (window.innerWidth + 1440) / 2 - pageMargin
+          : window.innerWidth - pageMargin;
+      // Leave 10px breathing room for the orange offset shadow
+      return Math.max(120, Math.floor(containerRight - rect.left - 10));
+    }
+
+    function measureAll(): MeasuredItem[] {
+      const isPhone = phoneQuery.matches;
+      const padX = isPhone ? 37 : 59.5; // 18.5*2 phone, 29.75*2 desktop
+      measurer.style.fontSize = isPhone ? "20px" : "28px";
+      measurer.style.lineHeight = "1.2";
+      measurer.style.letterSpacing = isPhone ? "-0.2px" : "-0.3px";
+      measurer.style.textAlign = isPhone ? "center" : "left";
+
+      const maxW = getMaxAvailableWidth();
+      const results: MeasuredItem[] = [];
+
+      for (let i = 0; i < GREETINGS.length; i++) {
+        const text = isPhone ? GREETINGS[i].phone : GREETINGS[i].desktop;
+        measurer.textContent = text;
+        const measured = Math.ceil(measurer.getBoundingClientRect().width + padX);
+        // Always include the first greeting ("Hi, I’m Myles"), and only include others that fit inside the margin
+        if (i === 0 || measured <= maxW) {
+          results.push({ text, width: Math.min(measured, maxW) });
+        }
+      }
+      return results;
+    }
+
+    function renderInstant(item: MeasuredItem) {
+      currentEl!.textContent = item.text;
+      currentEl!.style.transition = "none";
+      currentEl!.style.transform = "translateY(0)";
+      currentEl!.style.opacity = "1";
+      nextEl!.style.transition = "none";
+      nextEl!.style.transform = "translateY(115%)";
+      nextEl!.style.opacity = "0";
+      shell!.style.width = `${item.width}px`;
+    }
+
+    function rollNext() {
+      if (activeList.length <= 1) return;
+      const nextIndex = (index + 1) % activeList.length;
+      const nextItem = activeList[nextIndex];
+
+      nextEl!.textContent = nextItem.text;
+      nextEl!.style.transition = "none";
+      nextEl!.style.transform = "translateY(115%)";
+      nextEl!.style.opacity = "1";
+
+      // Force reflow so transition starts cleanly from below
+      void nextEl!.offsetHeight;
+
+      const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+      shell!.style.width = `${nextItem.width}px`;
+      currentEl!.style.transition = `transform 460ms ${easing}, opacity 340ms ease`;
+      nextEl!.style.transition = `transform 460ms ${easing}, opacity 340ms ease`;
+
+      currentEl!.style.transform = "translateY(-115%)";
+      currentEl!.style.opacity = "0";
+      nextEl!.style.transform = "translateY(0)";
+
+      swapTimeout = window.setTimeout(() => {
+        index = nextIndex;
+        currentEl!.style.transition = "none";
+        currentEl!.textContent = nextItem.text;
+        currentEl!.style.transform = "translateY(0)";
+        currentEl!.style.opacity = "1";
+        nextEl!.style.transition = "none";
+        nextEl!.style.transform = "translateY(115%)";
+        nextEl!.style.opacity = "0";
+      }, 480);
+    }
+
+    function start() {
+      if (timerId !== null) window.clearInterval(timerId);
+      if (swapTimeout !== null) window.clearTimeout(swapTimeout);
+      activeList = measureAll();
+      index = 0;
+      if (activeList.length > 0) {
+        renderInstant(activeList[0]);
+      }
+      if (!reducedMotion && activeList.length > 1) {
+        timerId = window.setInterval(rollNext, 2800);
+      }
+    }
+
+    // Re-measure cleanly once fonts load and on resize
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(start);
+    } else {
+      start();
+    }
+
+    let resizeRaf: number | null = null;
+    window.addEventListener("resize", () => {
+      if (resizeRaf !== null) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(start);
+    });
+  }
+
+  initGreetingBubble();
+</script>
+
+<style>
+  .greeting-bubble {
+    display: inline-block;
+    padding-bottom: 32px;
+    user-select: none;
+  }
+
+  .bubble-shell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 71.5px;
+    min-width: 130px;
+    transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    isolation: isolate;
+  }
+
+  .bubble-shade {
+    position: absolute;
+    inset: 0;
+    transform: translate(8px, 7px);
+    background: var(--orange);
+    border-radius: 27.75px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .bubble-ink-body {
+    position: absolute;
+    inset: 0;
+    background: var(--navy);
+    border: 3.5px solid var(--navy);
+    border-radius: 27.75px;
+    filter: url(#ink-bubble-shape);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .bubble-tail-shade,
+  .bubble-tail-ink {
+    position: absolute;
+    left: -12.25px;
+    top: 67.5px;
+    width: 78px;
+    height: 35px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .bubble-tail-shade {
+    transform: translate(8px, 7px);
+    z-index: 0;
+  }
+
+  .bubble-tail-ink {
+    filter: url(#ink-bubble-shape);
+    z-index: 2;
+  }
+
+  .bubble-tail--phone {
+    display: none;
+  }
+
+  .bubble-text-clip {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 54px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bubble-text {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 29.75px;
+    font-family: var(--font-main);
+    font-size: var(--text-greeting);
+    font-weight: 800;
+    line-height: var(--text-greeting-lh);
+    letter-spacing: var(--text-greeting-ls);
+    color: var(--white);
+    white-space: pre;
+    text-align: center;
+  }
+
+  .bubble-text--next {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+
+  .greeting-p {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .greeting-bubble {
+      padding-bottom: 24px;
+    }
+
+    .bubble-shell {
+      height: 74.5px;
+      min-width: 120px;
+    }
+
+    .bubble-shade {
+      transform: translate(6.5px, 5.5px);
+      border-radius: 21.25px;
+    }
+
+    .bubble-ink-body {
+      border-width: 2.5px;
+      border-radius: 21.25px;
+    }
+
+    .bubble-tail--desktop {
+      display: none;
+    }
+
+    .bubble-tail--phone {
+      display: block;
+      left: -8.75px;
+      top: 71.25px;
+      width: 60px;
+      height: 26px;
+    }
+
+    .bubble-tail-shade.bubble-tail--phone {
+      transform: translate(6.5px, 5.5px);
+    }
+
+    .bubble-text-clip {
+      height: 62px;
+    }
+
+    .bubble-text {
+      padding: 0 18.5px;
+    }
+
+    .greeting-d {
+      display: none;
+    }
+
+    .greeting-p {
+      display: inline;
+    }
+  }
+</style>

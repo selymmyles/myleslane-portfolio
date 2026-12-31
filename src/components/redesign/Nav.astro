@@ -1,0 +1,121 @@
+---
+// Top navigation — exact desktop (1440px) and phone (402px) variants from portfolio-redesign.pen
+---
+
+<header class="site-nav">
+  <div class="site-nav-inner page-shell">
+    <a href="/" class="site-nav-name">Myles Lane</a>
+    <nav class="site-nav-links" aria-label="Primary">
+      <a href="/#work" class="site-nav-link">Work</a>
+      <a href="/#about" class="site-nav-link">About</a>
+      <a href="/resume.pdf" class="site-nav-link site-nav-desktop-only" target="_blank" rel="noopener">CV</a>
+      <a
+        href="https://www.linkedin.com/in/myleslane00"
+        class="site-nav-link site-nav-desktop-only"
+        target="_blank"
+        rel="noopener"
+      >
+        LinkedIn
+      </a>
+      <a href="mailto:myleslane00@gmail.com" class="site-nav-email">
+        <span class="email-desktop-label">Email me</span>
+        <span class="email-phone-label">Email</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    width: 100%;
+    background: var(--white);
+  }
+
+  .site-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    min-height: 89px;
+  }
+
+  .site-nav-name {
+    font-size: var(--text-name);
+    font-weight: 800;
+    line-height: var(--text-name-lh);
+    letter-spacing: var(--text-name-ls);
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .site-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .site-nav-link {
+    font-size: var(--text-nav);
+    font-weight: 600;
+    line-height: var(--text-nav-lh);
+    color: var(--navy);
+    transition: opacity 160ms ease;
+  }
+
+  .site-nav-link:hover {
+    opacity: 0.65;
+  }
+
+  .site-nav-email {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: var(--radius-button);
+    background: var(--navy);
+    color: var(--white);
+    font-size: var(--text-nav);
+    font-weight: 600;
+    line-height: var(--text-nav-lh);
+    white-space: nowrap;
+    transition: background-color 160ms ease;
+  }
+
+  .site-nav-email:hover {
+    background: var(--navy-soft);
+  }
+
+  .email-phone-label {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .site-nav-inner {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      min-height: 68px;
+    }
+
+    .site-nav-links {
+      gap: 20px;
+    }
+
+    .site-nav-desktop-only {
+      display: none;
+    }
+
+    .site-nav-email {
+      height: 44px;
+      padding: 0 18px;
+    }
+
+    .email-desktop-label {
+      display: none;
+    }
+
+    .email-phone-label {
+      display: inline;
+    }
+  }
+</style>

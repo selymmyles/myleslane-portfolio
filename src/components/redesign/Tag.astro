@@ -1,0 +1,63 @@
+---
+interface Props {
+  label: string;
+  variant?: "default" | "progress";
+}
+
+const { label, variant = "default" } = Astro.props;
+---
+
+<span class={`ink-tag ${variant === "progress" ? "ink-tag--progress" : ""}`}>
+  {variant === "progress" && <span class="ink-tag-shade" aria-hidden="true"></span>}
+  <span class="ink-tag-border" aria-hidden="true"></span>
+  <span class="ink-tag-label">{label}</span>
+</span>
+
+<style>
+  .ink-tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 15px;
+    border-radius: var(--radius-tag);
+    font-size: var(--text-tag);
+    font-weight: 600;
+    line-height: 1.24;
+    color: var(--navy);
+    white-space: nowrap;
+    user-select: none;
+    isolation: isolate;
+  }
+
+  .ink-tag-border {
+    position: absolute;
+    inset: 0;
+    border: var(--line-tag) solid var(--navy);
+    border-radius: var(--radius-tag);
+    filter: url(#ink-line);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ink-tag-label {
+    position: relative;
+    z-index: 2;
+  }
+
+  .ink-tag--progress {
+    font-weight: 700;
+    margin-right: 3px;
+  }
+
+  .ink-tag-shade {
+    position: absolute;
+    inset: 0;
+    transform: translate(3.5px, 3.5px);
+    background: var(--orange);
+    border-radius: var(--radius-tag);
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>

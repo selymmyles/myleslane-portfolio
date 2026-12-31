@@ -1,0 +1,222 @@
+---
+// Exact WebGL 1.0 port of shaders/confetti.glsl from portfolio-redesign.pen
+// Runs behind the foreground Given! gift card and in front of the coral polka-dot phone backdrop.
+---
+
+<canvas class="confetti-canvas" data-confetti-canvas aria-hidden="true"></canvas>
+
+<script>
+  const VERT_SRC = `
+    attribute vec2 a_pos;
+    void main() {
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
+
+  // Verbatim shaders/confetti.glsl from portfolio-redesign.pen
+  const FRAG_SRC = `
+    precision highp float;
+
+    uniform vec2 u_resolution;
+    uniform float u_time;
+    uniform float u_startX;
+    uniform float u_startY;
+    uniform float u_size;
+    uniform float u_reach;
+    uniform float u_air;
+    uniform float u_pause;
+    uniform float u_moment;
+
+    float rnd(float n) {
+      n = fract(n * 0.1031);
+      n *= n + 33.33;
+      n *= n + n;
+      return fract(n);
+    }
+
+    vec3 paperColor(float k) {
+      if (k < 1.0) return vec3(1.0, 0.624, 0.251);
+      if (k < 2.0) return vec3(1.0, 0.796, 0.745);
+      if (k < 3.0) return vec3(1.0, 0.761, 0.122);
+      if (k < 4.0) return vec3(0.706, 0.937, 0.898);
+      if (k < 5.0) return vec3(0.384, 0.663, 1.0);
+      if (k < 6.0) return vec3(1.0, 0.906, 0.584);
+      if (k < 7.0) return vec3(0.663, 0.545, 1.0);
+      if (k < 8.0) return vec3(0.424, 0.796, 0.373);
+      if (k < 9.0) return vec3(1.0, 0.816, 0.898);
+      if (k < 10.0) return vec3(0.133, 0.765, 0.690);
+      if (k < 11.0) return vec3(1.0, 0.867, 0.710);
+      if (k < 12.0) return vec3(1.0, 0.490, 0.722);
+      if (k < 13.0) return vec3(0.812, 0.890, 1.0);
+      if (k < 14.0) return vec3(0.804, 0.941, 0.761);
+      return vec3(0.863, 0.816, 1.0);
+    }
+
+    void main() {
+      float now = u_time + u_moment;
+      float loop = u_air + u_pause;
+      float burst = floor(now / loop);
+      float t = now - burst * loop;
+      float show = smoothstep(0.0, 0.08, t) * (1.0 - smoothstep(u_air - 1.4, u_air, t));
+      gl_FragColor = vec4(0.0);
+      if (show > 0.0) {
+        vec2 p = vec2(gl_FragCoord.x, u_resolution.y - gl_FragCoord.y);
+        vec2 start = vec2(u_startX, u_startY) * u_resolution;
+        vec2 edge = smoothstep(vec2(0.0), vec2(36.0), p) * smoothstep(vec2(0.0), vec2(36.0), u_resolution - p);
+        show *= edge.x * edge.y;
+        float quick = (1.0 - exp(-3.9 * t)) * u_reach;
+        float slow = (1.0 - exp(-2.4 * t)) * u_reach;
+        float drop = t - (1.0 - exp(-1.8 * t)) / 1.8;
+        float sway = 9.0 * u_size * smoothstep(0.2, 1.4, t);
+        float near = 9.0 * u_size;
+        float seed = mod(burst, 32.0) * 131.0 + 11.0;
+        vec4 sum = vec4(0.0);
+        for (int i = 0; i < 96; i++) {
+          float f = float(i);
+          float n = f * 7.0 + seed;
+          float rx = rnd(n) * 2.0 - 1.0;
+          float far = mix(slow, quick, fract(f * 0.618));
+          float x = start.x + rx * far;
+          if (abs(p.x - x) > near + sway) continue;
+          float ry = rnd(n + 1.3) * 2.0 - 1.0;
+          float y = start.y + (ry * sqrt(1.0 - 0.6 * rx * rx) * 0.86 - 0.2) * far + mix(44.0, 104.0, rnd(n + 2.1)) * drop;
+          if (abs(p.y - y) > near) continue;
+          float a = rnd(n + 4.9) * 6.2831853;
+          x += sin(t * mix(1.4, 3.0, rnd(n + 3.7)) + a * 3.0) * sway;
+          vec2 d = p - vec2(x, y);
+          float turn = a + t * mix(-2.6, 2.6, rnd(n + 5.3));
+          float c = cos(turn);
+          float s = sin(turn);
+          d = vec2(c * d.x + s * d.y, c * d.y - s * d.x);
+          float flip = cos(t * mix(2.6, 6.2, rnd(n + 6.1)) + a * 5.0);
+          float kind = mod(f, 3.0);
+          vec2 h = vec2(5.0, 3.0);
+          float r = 1.5;
+          if (kind > 1.5) { h = vec2(6.5, 1.75); r = 1.75; }
+          else if (kind > 0.5) { h = vec2(3.5, 3.5); r = 3.5; }
+          h *= u_size;
+          r *= u_size;
+          h.y *= max(abs(flip), 0.42);
+          r = min(r, h.y);
+          vec2 b = abs(d) - h + r;
+          float dist = length(max(b, 0.0)) + min(max(b.x, b.y), 0.0) - r;
+          float alpha = clamp(0.5 - dist, 0.0, 1.0) * show;
+          vec3 col = paperColor(mod(f, 15.0)) * (flip < 0.0 ? 0.95 : 1.0);
+          sum = vec4(col * alpha, alpha) + sum * (1.0 - alpha);
+        }
+        gl_FragColor = sum;
+      }
+    }
+  `;
+
+  function initConfetti() {
+    document.querySelectorAll("[data-confetti-canvas]").forEach((el) => {
+      const canvas = el as HTMLCanvasElement;
+      const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+      if (!gl) return;
+
+      const compile = (type: number, src: string) => {
+        const shader = gl.createShader(type)!;
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        return shader;
+      };
+
+      const prog = gl.createProgram()!;
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT_SRC));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG_SRC));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "a_pos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, "u_resolution");
+      const uTime = gl.getUniformLocation(prog, "u_time");
+      const uStartX = gl.getUniformLocation(prog, "u_startX");
+      const uStartY = gl.getUniformLocation(prog, "u_startY");
+      const uSize = gl.getUniformLocation(prog, "u_size");
+      const uReach = gl.getUniformLocation(prog, "u_reach");
+      const uAir = gl.getUniformLocation(prog, "u_air");
+      const uPause = gl.getUniformLocation(prog, "u_pause");
+      const uMoment = gl.getUniformLocation(prog, "u_moment");
+
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let scaleFactor = 1;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          gl!.viewport(0, 0, w, h);
+        }
+        // Keep physical confetti proportion faithful to 724x820 desktop spec
+        scaleFactor = (rect.width / 724) * dpr;
+      }
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let startMs: number | null = null;
+      let inView = true;
+
+      function draw(nowMs: number) {
+        if (!inView && !reducedMotion) {
+          requestAnimationFrame(draw);
+          return;
+        }
+        resize();
+        if (startMs === null) startMs = nowMs;
+        const elapsed = reducedMotion ? 0 : (nowMs - startMs) / 1000;
+
+        gl!.clearColor(0, 0, 0, 0);
+        gl!.clear(gl!.COLOR_BUFFER_BIT);
+        gl!.uniform2f(uRes, canvas.width, canvas.height);
+        gl!.uniform1f(uTime, elapsed);
+        gl!.uniform1f(uStartX, 0.5);
+        gl!.uniform1f(uStartY, 0.36);
+        gl!.uniform1f(uSize, Math.max(0.85, 1.2 * scaleFactor));
+        gl!.uniform1f(uReach, 335 * scaleFactor);
+        gl!.uniform1f(uAir, 5.0);
+        gl!.uniform1f(uPause, 1.4);
+        gl!.uniform1f(uMoment, 1.3);
+        gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
+
+        if (!reducedMotion) {
+          requestAnimationFrame(draw);
+        }
+      }
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            inView = entries[0]?.isIntersecting ?? true;
+          },
+          { rootMargin: "120px" }
+        );
+        io.observe(canvas);
+      }
+
+      requestAnimationFrame(draw);
+    });
+  }
+
+  initConfetti();
+</script>
+
+<style>
+  .confetti-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+  }
+</style>

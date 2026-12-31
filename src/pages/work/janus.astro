@@ -1,0 +1,662 @@
+---
+import RedesignLayout from "../../layouts/RedesignLayout.astro";
+import Tag from "../../components/redesign/Tag.astro";
+import NextProject from "../../components/redesign/NextProject.astro";
+
+const heroTags = ["Mac app", "Product design", "Developer tool", "iOS + Android", "Design systems"];
+
+const autoSwaps = [
+  { apple: "MapKit", android: "Google Maps Compose" },
+  { apple: "WeatherKit", android: "Open-Meteo" },
+  { apple: "WidgetKit", android: "Jetpack Glance" },
+  { apple: ".sensoryFeedback", android: "HapticFeedback" },
+];
+
+const cloudkitChoices = ["Supabase", "Firebase", "Local-only Room"];
+---
+
+<RedesignLayout
+  title="Janus — Myles Lane"
+  description="Janus is a Mac app that houses iPhone and Android design systems in one place, keeping each platform native and tracking intentional differences."
+  extraFonts={["janus"]}
+>
+  <!-- HERO -->
+  <section class="jn-hero">
+    <div class="jn-hero-inner page-shell">
+      <div class="jn-hero-top">
+        <div class="jn-hero-left">
+          <h1 class="jn-page-title ink-large">Janus</h1>
+          <div class="jn-date-status">
+            <span class="jn-date">2027</span>
+            <Tag label="In progress" variant="progress" />
+          </div>
+        </div>
+
+        <div class="jn-hero-right">
+          <p class="t-intro">
+            Janus is the Roman god with two faces, and this app has two as well: iPhone and Android.
+            It will house both in one place, so you don’t have to go back and forth between Xcode
+            and Android Studio, or pick just one.
+          </p>
+          <p class="t-intro jn-part-desktop">I’m leading the design and directing AI to build it.</p>
+          <div class="tag-list jn-tags-desktop">
+            {heroTags.map((tag) => (
+              <Tag label={tag} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Callout labels + curved arrows pointing into the iPhone and Android sides of the MacBook -->
+      <div class="jn-macbook-stage">
+        <div class="jn-callout jn-callout--iphone">
+          <span class="jn-callout-label">iPhone</span>
+          <svg
+            class="jn-callout-arrow ink-line"
+            viewBox="-8 -8 80 72"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 9c24-5 42 8 45 37m-14-11l14 13 9-16"
+              stroke="#17243F"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div class="jn-callout jn-callout--android">
+          <svg
+            class="jn-callout-arrow ink-line"
+            viewBox="-8 -8 80 72"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M59 9c-24-5-42 8-45 37m14-11l-14 13-9-16"
+              stroke="#17243F"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="jn-callout-label">Android</span>
+        </div>
+
+        <img
+          src="/redesign/janus/hero-macbook.png"
+          alt="Janus Mac app showing iOS 26 SwiftUI and Android 16 Compose side by side with component and token mapping"
+          class="jn-macbook-img"
+          width="1312"
+          height="782"
+          fetchpriority="high"
+        />
+      </div>
+
+      <!-- On phone, "my part" paragraph and tags appear below the MacBook -->
+      <div class="jn-hero-below-phone">
+        <p class="t-intro">I’m leading the design and directing AI to build it.</p>
+        <div class="tag-list">
+          {heroTags.map((tag) => (
+            <Tag label={tag} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A SNEAK PEEK -->
+  <section class="jn-sneak-peek">
+    <div class="jn-sneak-inner page-shell">
+      <h2 class="t-section-title ink-title">A sneak peek</h2>
+
+      <div class="jn-closeups-grid">
+        <!-- Close-up 1: Stay in line or break away -->
+        <figure class="jn-closeup">
+          <img
+            src="/redesign/janus/closeup-kept-different.png"
+            alt="Janus ServiceStatusCapsule marked Keep custom showing iOS 26 and Android 16 side by side"
+            class="jn-closeup-img"
+            loading="lazy"
+          />
+          <figcaption class="jn-closeup-words">
+            <h3 class="jn-closeup-heading">Stay in line or break away</h3>
+            <p class="t-caption">
+              Each side follows its own design system. When you break away on purpose, like with the
+              trolley’s status box, Janus will keep track.
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Close-up 2: Framework swaps (crisp native HTML inside rough ink frame; phone collapses "Auto swap" to checkmark) -->
+        <figure class="jn-closeup">
+          <div class="swaps-frame">
+            <div class="swaps-ink-border" aria-hidden="true"></div>
+            <div class="swaps-card" role="img" aria-label="Janus Framework swaps table mapping Apple frameworks to Android equivalents">
+              <div class="swaps-header">
+                <span class="swaps-title">Framework swaps</span>
+                <span class="swaps-count">4 auto swaps · 1 needs a decision</span>
+              </div>
+
+              {autoSwaps.map((row) => (
+                <div class="swap-row">
+                  <span class="swap-apple">{row.apple}</span>
+                  <svg class="swap-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M5 12h14m-6-6l6 6-6 6"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class="swap-android">{row.android}</span>
+                  <span class="swap-status">
+                    <svg class="swap-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 13l4 4L19 7"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span class="swap-status-label">Auto swap</span>
+                  </span>
+                </div>
+              ))}
+
+              <div class="swap-row swap-row--decision">
+                <div class="swap-decision-left">
+                  <span class="swap-apple">CloudKit</span>
+                  <svg class="swap-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M5 12h14m-6-6l6 6-6 6"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="swap-choices">
+                  {cloudkitChoices.map((choice) => (
+                    <span class="swap-choice">{choice}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="jn-closeup-words">
+            <h3 class="jn-closeup-heading">A match for the other side</h3>
+            <p class="t-caption">
+              Apple has WeatherKit and Android has nothing like it built in. When that happens,
+              Janus will suggest an alternative.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT PROJECT -->
+  <NextProject
+    title="Gift Spot"
+    href="/work/gift-spot"
+    description="An easier way to always have a gift ready. Save something when you see it, and the app remembers who it’s for and when to give it."
+    inProgress={false}
+    variant="gift-spot"
+  />
+</RedesignLayout>
+
+<style>
+  /* ================= HERO ================= */
+  .jn-hero-inner {
+    padding-top: 51px;
+    padding-bottom: 78px;
+  }
+
+  .jn-hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 672fr) minmax(0, 640fr);
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .jn-hero-left {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .jn-page-title {
+    margin: 0;
+    font-size: clamp(110px, 12.64vw, 182px);
+    font-weight: 900;
+    line-height: 0.88;
+    color: var(--navy);
+  }
+
+  .jn-date-status {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .jn-date {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: 0.2px;
+    color: var(--navy);
+  }
+
+  .jn-hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 10px;
+    max-width: 560px;
+  }
+
+  .jn-tags-desktop {
+    padding-top: 18px;
+    max-width: 410px;
+  }
+
+  .jn-hero-below-phone {
+    display: none;
+  }
+
+  /* MacBook + iPhone / Android hand-drawn callouts */
+  .jn-macbook-stage {
+    position: relative;
+    margin-top: 72px;
+    padding-top: 74px;
+  }
+
+  .jn-callout {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .jn-callout--iphone {
+    left: 23%;
+  }
+
+  .jn-callout--android {
+    right: 6.5%;
+  }
+
+  .jn-callout-label {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+    color: var(--navy);
+    padding-top: 6px;
+  }
+
+  .jn-callout-arrow {
+    width: 68px;
+    height: 60px;
+    overflow: visible;
+  }
+
+  .jn-macbook-img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ================= A SNEAK PEEK ================= */
+  .jn-sneak-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section);
+    padding-top: 72px;
+    padding-bottom: 96px;
+  }
+
+  .jn-closeups-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-columns);
+    align-items: start;
+  }
+
+  .jn-closeup {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-picture);
+  }
+
+  .jn-closeup-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .jn-closeup-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-caption);
+    max-width: 576px;
+  }
+
+  .jn-closeup-heading {
+    margin: 0;
+    font-size: var(--text-heading);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+    color: var(--navy);
+  }
+
+  /* Framework swaps native UI card inside hand-inked border */
+  .swaps-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 640 / 395;
+    border-radius: var(--radius-picture);
+    isolation: isolate;
+  }
+
+  .swaps-ink-border {
+    position: absolute;
+    inset: 0;
+    border: var(--line-picture) solid var(--navy);
+    border-radius: var(--radius-picture);
+    filter: url(#ink-line);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .swaps-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background: #17181b;
+    border-radius: var(--radius-picture);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-geist);
+    color: #edeef0;
+  }
+
+  .swaps-header {
+    height: 15.5%;
+    padding: 0 22px;
+    border-bottom: 1.4px solid #2c2e33;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .swaps-title {
+    font-size: clamp(14px, 1.26vw, 18.1px);
+    font-weight: 600;
+    color: #edeef0;
+    white-space: nowrap;
+  }
+
+  .swaps-count {
+    font-size: clamp(12px, 1.16vw, 16.7px);
+    font-weight: 400;
+    color: #a6abb4;
+    white-space: nowrap;
+  }
+
+  .swap-row {
+    height: 15.5%;
+    padding: 0 22px;
+    border-bottom: 1.4px solid #2c2e33;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .swap-row--decision {
+    flex: 1 1 auto;
+    height: auto;
+    border-bottom: 0;
+  }
+
+  .swap-decision-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .swap-apple {
+    width: clamp(120px, 12.3vw, 176.7px);
+    flex-shrink: 0;
+    font-family: var(--font-geist-mono);
+    font-size: clamp(13px, 1.26vw, 18.1px);
+    font-weight: 500;
+    color: #edeef0;
+    white-space: nowrap;
+  }
+
+  .swap-arrow {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: #9298a2;
+  }
+
+  .swap-android {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(13px, 1.26vw, 18.1px);
+    font-weight: 500;
+    color: #edeef0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .swap-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    font-size: clamp(12px, 1.16vw, 16.7px);
+    font-weight: 500;
+    color: #a6abb4;
+    white-space: nowrap;
+  }
+
+  .swap-check {
+    width: 16.7px;
+    height: 16.7px;
+    flex-shrink: 0;
+  }
+
+  .swap-choices {
+    display: inline-flex;
+    align-items: center;
+    background: #2a2c31;
+    border-radius: 8.3px;
+    padding: 3px;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .swap-choice {
+    padding: 5.5px 12px;
+    border-radius: 5.6px;
+    font-size: clamp(11.5px, 1.1vw, 16px);
+    font-weight: 500;
+    color: #c5c9d1;
+    white-space: nowrap;
+  }
+
+  /* ================= PHONE LAYOUT (<= 860px, DRAWN AT 402px) ================= */
+  @media (max-width: 860px) {
+    .jn-hero-inner {
+      padding-top: 20px;
+      padding-bottom: 96px;
+    }
+
+    .jn-hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    .jn-hero-left {
+      gap: 17px;
+    }
+
+    .jn-page-title {
+      font-size: clamp(84px, 27.8vw, 112px);
+    }
+
+    .jn-date-status {
+      gap: 14px;
+    }
+
+    .jn-hero-right {
+      padding-top: 0;
+    }
+
+    .jn-part-desktop,
+    .jn-tags-desktop {
+      display: none;
+    }
+
+    .jn-macbook-stage {
+      margin-top: 26px;
+      padding-top: 50px;
+    }
+
+    .jn-callout--iphone {
+      left: 5%;
+    }
+
+    .jn-callout--android {
+      right: 4%;
+    }
+
+    .jn-callout-label {
+      font-size: 17px;
+      padding-top: 2px;
+    }
+
+    .jn-callout-arrow {
+      width: 44px;
+      height: 40px;
+    }
+
+    .jn-hero-below-phone {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 34px;
+    }
+
+    .jn-sneak-inner {
+      padding-top: 0;
+      padding-bottom: 96px;
+      gap: 36px;
+    }
+
+    .jn-closeups-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .jn-closeup-heading {
+      font-size: 20px;
+    }
+
+    /* Phone Framework swaps: checkmarks only (no "Auto swap" text), CloudKit choices full width below */
+    .swaps-frame {
+      aspect-ratio: auto;
+      min-height: 328px;
+    }
+
+    .swaps-header {
+      height: 48px;
+      padding: 0 14px;
+    }
+
+    .swaps-title {
+      font-size: 14.5px;
+    }
+
+    .swaps-count {
+      font-size: 12px;
+    }
+
+    .swap-row {
+      height: 46px;
+      padding: 0 14px;
+      gap: 8px;
+    }
+
+    .swap-apple {
+      width: 121px;
+      font-size: 12.5px;
+    }
+
+    .swap-arrow {
+      width: 14px;
+      height: 14px;
+    }
+
+    .swap-android {
+      font-size: 13.5px;
+    }
+
+    .swap-status-label {
+      display: none;
+    }
+
+    .swap-check {
+      width: 15px;
+      height: 15px;
+    }
+
+    .swap-row--decision {
+      height: 96px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 11px;
+    }
+
+    .swap-decision-left {
+      gap: 8px;
+    }
+
+    .swap-decision-left .swap-apple {
+      width: auto;
+    }
+
+    .swap-choices {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .swap-choice {
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 6px 8px;
+      font-size: 12.5px;
+    }
+  }
+</style>

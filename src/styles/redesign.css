@@ -1,0 +1,321 @@
+/* Portfolio Redesign — Canonical tokens from portfolio-redesign.pen */
+
+:root {
+  /* Colors */
+  --navy: #17243f;
+  --navy-soft: #4b566d;
+  --navy-faint: #6b7689;
+  --sketch-gray: #c9ced7;
+  --white: #ffffff;
+  --orange: #e78457;
+  --trolley-maroon: #6f1931;
+  --gift-ink: #2a1220;
+
+  /* Gift Spot paper palette */
+  --gift-coral: #ff7a66;
+  --gift-coral-soft: #ffb5a7;
+  --gift-orange: #ff9f40;
+  --gift-orange-soft: #ffc27f;
+  --gift-orange-text: #6a3300;
+  --gift-sunflower: #ffc21f;
+  --gift-sunflower-soft: #ffd65c;
+  --gift-sunflower-text: #5e4000;
+  --gift-green: #6ccb5f;
+  --gift-teal: #22c3b0;
+  --gift-teal-soft: #7fe0d1;
+  --gift-teal-text: #0b4a45;
+  --gift-blue: #62a9ff;
+  --gift-violet: #a98bff;
+  --gift-violet-soft: #c9b8ff;
+  --gift-violet-text: #3f2391;
+  --gift-pink: #ff7db8;
+  --gift-pink-soft: #ffadd0;
+  --gift-pink-text: #7a1148;
+
+  /* Typography */
+  --font-main: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-gift: "Young Serif", Georgia, serif;
+  --font-app-ui: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --font-geist: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale — Desktop (1440px) */
+  --text-page-title: 182px;
+  --text-page-title-lh: 0.88;
+  --text-page-title-long: 113px;
+  --text-page-title-long-lh: 0.88;
+  --text-headline: 80px;
+  --text-headline-lh: 1.02;
+  --text-headline-ls: -1px;
+  --text-closing: 79px;
+  --text-closing-lh: 1.1;
+  --text-closing-ls: 1px;
+  --text-title: 60px;
+  --text-title-lh: 1.1;
+  --text-title-ls: 0.5px;
+  --text-title-small: 48px;
+  --text-title-small-lh: 1.1;
+  --text-title-small-ls: 0.5px;
+  --text-lesson: 32px;
+  --text-lesson-lh: 1.2;
+  --text-lesson-ls: -0.3px;
+  --text-greeting: 28px;
+  --text-greeting-lh: 1.2;
+  --text-greeting-ls: -0.3px;
+  --text-date: 28px;
+  --text-date-lh: 1.24;
+  --text-date-ls: 0.2px;
+  --text-heading: 24px;
+  --text-heading-lh: 1.3;
+  --text-heading-ls: -0.2px;
+  --text-name: 24px;
+  --text-name-lh: 1.24;
+  --text-name-ls: -0.4px;
+  --text-step: 20px;
+  --text-step-lh: 1.3;
+  --text-step-ls: -0.2px;
+  --text-listing: 19px;
+  --text-intro: 18px;
+  --text-intro-lh: 1.5;
+  --text-body: 18px;
+  --text-body-lh: 1.55;
+  --text-strong: 18px;
+  --text-strong-lh: 1.4;
+  --text-caption: 17px;
+  --text-caption-lh: 1.5;
+  --text-nav: 17px;
+  --text-nav-lh: 1.24;
+  --text-link: 17px;
+  --text-picture-label: 17px;
+  --text-label: 16px;
+  --text-tag: 15px;
+
+  /* Spacing — Desktop */
+  --space-page: 64px;
+  --space-section: 48px;
+  --space-section-end: 96px;
+  --space-columns: 32px;
+  --space-header: 14px;
+  --space-paragraphs: 16px;
+  --space-picture: 24px;
+  --space-heading: 10px;
+  --space-caption: 6px;
+  --space-tags: 10px;
+
+  /* Radii & lines */
+  --radius-tag: 13px;
+  --radius-button: 100px;
+  --radius-picture: 26px;
+  --radius-picture-small: 26px;
+  --radius-photo: 28px;
+  --line-tag: 2.4px;
+  --line-picture: 3px;
+  --line-photo: 5px;
+  --line-rule: 3px;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --text-page-title: 112px;
+    --text-page-title-long: 88px;
+    --text-headline: 58px;
+    --text-headline-ls: -0.7px;
+    --text-closing: 49px;
+    --text-closing-ls: 0.6px;
+    --text-title: 38px;
+    --text-title-ls: 0.6px;
+    --text-title-small: 32px;
+    --text-title-small-ls: 0.6px;
+    --text-lesson: 24px;
+    --text-greeting: 20px;
+    --text-greeting-ls: -0.2px;
+    --text-heading: 20px;
+    --text-name: 22px;
+    --text-listing: 18px;
+    --text-intro: 17px;
+    --text-intro-lh: 1.55;
+    --text-body: 17px;
+    --text-strong: 17px;
+    --text-caption: 16px;
+    --text-nav: 16px;
+    --text-picture-label: 15px;
+
+    --space-page: 24px;
+    --space-section: 36px;
+    --space-columns: 36px;
+    --space-header: 12px;
+    --space-paragraphs: 14px;
+    --space-picture: 18px;
+    --space-heading: 8px;
+
+    --radius-picture: 22px;
+    --radius-picture-small: 15px;
+    --radius-photo: 24px;
+    --line-picture: 2.55px;
+    --line-photo: 4.4px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--white);
+  color: var(--navy);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--white);
+  color: var(--navy);
+  font-family: var(--font-main);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: var(--text-body-lh);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background-color: var(--orange);
+  color: var(--white);
+}
+
+/* Container */
+.page-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--space-page);
+}
+
+/* Hand-inked SVG filter treatments (matching ink-edge.glsl / ink-outline.glsl) */
+.ink-large {
+  filter: url(#ink-large);
+}
+
+.ink-title {
+  filter: url(#ink-title);
+}
+
+.ink-line {
+  filter: url(#ink-line);
+}
+
+.ink-maroon {
+  filter: url(#ink-maroon);
+}
+
+@media (max-width: 860px) {
+  .ink-large {
+    filter: url(#ink-large-phone);
+  }
+  .ink-title {
+    filter: url(#ink-title-phone);
+  }
+}
+
+/* Shared typography helpers */
+.t-section-title {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 900;
+  line-height: var(--text-title-lh);
+  letter-spacing: var(--text-title-ls);
+  color: var(--navy);
+}
+
+.t-section-title--small {
+  margin: 0;
+  font-size: var(--text-title-small);
+  font-weight: 900;
+  line-height: var(--text-title-small-lh);
+  letter-spacing: var(--text-title-small-ls);
+  color: var(--navy);
+}
+
+.t-intro {
+  margin: 0;
+  font-size: var(--text-intro);
+  font-weight: 500;
+  line-height: var(--text-intro-lh);
+  color: var(--navy);
+}
+
+.t-body {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: var(--text-body-lh);
+  color: var(--navy);
+}
+
+.t-heading {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: var(--text-heading-lh);
+  letter-spacing: var(--text-heading-ls);
+  color: var(--navy);
+}
+
+.t-step-name {
+  margin: 0;
+  font-size: var(--text-step);
+  font-weight: 800;
+  line-height: var(--text-step-lh);
+  letter-spacing: var(--text-step-ls);
+  color: var(--navy);
+}
+
+.t-caption {
+  margin: 0;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: var(--text-caption-lh);
+  color: var(--navy-soft);
+}
+
+/* Section header block */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-header);
+}
+
+/* Tags row wrapper */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-tags);
+  align-items: center;
+}
+
+/* Phone drop shadow matching pen.dev iPhone component */
+.device-shadow {
+  filter: drop-shadow(0 18px 22px rgba(23, 36, 63, 0.16)) drop-shadow(0 4px 8px rgba(23, 36, 63, 0.08));
+}

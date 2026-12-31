@@ -1,507 +1,947 @@
 ---
-import Base from "../layouts/Base.astro";
+import RedesignLayout from "../layouts/RedesignLayout.astro";
+import GreetingBubble from "../components/redesign/GreetingBubble.astro";
+import Tag from "../components/redesign/Tag.astro";
 
-const work = [
+const projects = [
   {
-    href: "/work/bondit",
-    title: "Bondit",
-    category: "App Design",
-    blurb:
-      "Building habits with friends, so tracking them feels social instead of solo.",
-    tags: "UX Research · User Testing · UI Design",
-    img: "/site-assets/images/bondit-mockup.png",
-    tile: "radial-gradient(130% 90% at 50% -10%, var(--color-accent-warm), var(--color-accent))",
-    imgStyle: "width:370px;height:274px;top:12px;",
-    shadow: "drop-shadow(0 16px 24px rgba(23,36,63,.32))",
+    title: "Gift Spot",
+    year: "2027",
+    href: "/work/gift-spot",
+    description:
+      "An easier way to always have a gift ready. Save a TikTok, link or photo and the app fills in the rest, keeps it on that person’s shelf and reminds you before birthdays and holidays, as early and as often as you like.",
+    inProgress: false,
+    tags: ["iPhone app", "Product design", "SwiftUI", "AI capture", "Design system"],
+    mediaType: "phones" as const,
+    images: [
+      { src: "/redesign/home/gift-spot-home.png", alt: "Gift Spot home screen" },
+      { src: "/redesign/home/gift-spot-mom.png", alt: "Gift Spot Mom’s shelf" },
+      { src: "/redesign/home/gift-spot-given.png", alt: "Gift Spot Given celebration screen" },
+    ],
   },
   {
-    href: "/work/linkedin",
-    title: "Designing inside LinkedIn’s system",
-    category: "Web · Self-initiated concept",
-    blurb:
-      "Adding network management to LinkedIn: tagging, custom filters, and bulk messaging, designed to feel native to the system.",
-    tags: "Design Systems · UX · Prototyping",
-    img: "/site-assets/images/linkedin-mockup.png",
-    tile: "radial-gradient(130% 90% at 50% -10%, var(--color-navy-alt), var(--color-navy))",
-    imgStyle: "width:436px;height:260px;top:21px;",
-    shadow: "drop-shadow(0 16px 24px rgba(0,0,0,.34))",
+    title: "Uptown Trolley",
+    year: "2027",
+    href: "/work/uptown-trolley",
+    description:
+      "Locals needed two apps to catch Dallas’s trolley, and neither was great, so I made a better one. It’s free, follows Apple’s own guidelines and puts all the important info up front, for a daily commute or just a trip to Klyde Warren Park.",
+    inProgress: true,
+    tags: ["iPhone app", "Product design", "SwiftUI", "Live Activities", "Voice search"],
+    mediaType: "phones" as const,
+    images: [
+      { src: "/redesign/home/trolley-leave.png", alt: "Uptown Trolley 7:02 leave in 10 screen" },
+      { src: "/redesign/home/trolley-lock.png", alt: "Uptown Trolley 7:12 Lock Screen alert" },
+      { src: "/redesign/home/trolley-riding.png", alt: "Uptown Trolley 7:21 riding screen" },
+    ],
+  },
+  {
+    title: "Janus",
+    year: "2027",
+    href: "/work/janus",
+    description:
+      "Designing for iPhone and Android means going back and forth, so I’m building one tool for both. Each keeps its own design system, and when they differ on purpose, you mark it and Janus keeps track.",
+    inProgress: true,
+    tags: ["Mac app", "Product design", "Developer tool", "iOS + Android", "Design systems"],
+    mediaType: "macbook" as const,
+    images: [{ src: "/redesign/home/janus-macbook.png", alt: "Janus Mac app showing iPhone and Android side by side" }],
   },
 ];
 
-const experience = [
-  { company: "Goldman Sachs", role: "Product Designer · Human Capital Management", dates: "Aug 2025 — Now" },
-  { company: "Tiberon Systems", role: "Product Designer · Contract", dates: "Feb — May 2025" },
-  { company: "DSCVR Buildathon", role: "UI Designer · Contract · 1st place", dates: "Sep — Oct 2024" },
+const workEntries = [
+  {
+    place: "Goldman Sachs",
+    roleDesktop: "Product Designer · Human Capital Management",
+    rolePhoneLine1: "Product Designer",
+    rolePhoneLine2: "Human Capital Management",
+    dates: "Aug 2025 – Now",
+    current: true,
+  },
+  {
+    place: "Tiberon Systems",
+    roleDesktop: "Product Designer · Contract",
+    rolePhoneLine1: "Product Designer · Contract",
+    rolePhoneLine2: "",
+    dates: "Feb – May 2025",
+    current: false,
+  },
 ];
 
-const education = [
-  { school: "Mento Design Academy", detail: "UX Design Bootcamp", dates: "2024 — 2025" },
-  { school: "Savannah College of Art & Design", detail: "BFA, Animation — Story & Concept", dates: "2021 — 2024" },
+const educationEntries = [
+  {
+    place: "Mento Design Academy",
+    roleDesktop: "UX Design Bootcamp",
+    rolePhoneLine1: "UX Design Bootcamp",
+    rolePhoneLine2: "",
+    dates: "2024 – 2025",
+  },
+  {
+    place: "Savannah College of Art & Design",
+    roleDesktop: "BFA, Animation · Story & Concept",
+    rolePhoneLine1: "BFA, Animation",
+    rolePhoneLine2: "Story & Concept",
+    dates: "2021 – 2024",
+  },
+];
+
+const facts = [
+  { label: "Based in", value: "Dallas, TX" },
+  { label: "Always", value: "Movies & playlists" },
+  { label: "Lately", value: "AI product design" },
 ];
 ---
 
-<Base marquee={true}>
+<RedesignLayout
+  title="Myles Lane — Product Designer"
+  description="Myles Lane, Product Designer based in Dallas, TX. Working on internal tools at Goldman Sachs and building iOS and Mac apps outside of work."
+>
   <!-- HERO -->
-  <section id="top" class="hero">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Product Designer · Dallas, TX</div>
-        <h1 class="hero-h1">Hi, I’m Myles — I make complex tools <span class="accent">feel simple.</span></h1>
-        <p class="hero-lede">
-          I’m a product designer building internal tools at Goldman Sachs. My skills focus on
-          enterprise UX, interaction design, and AI-augmented workflows. I care about the small details
-          that make complex software feel human.
-        </p>
-        <div class="hero-actions">
-          <a href="mailto:myleslane00@gmail.com" class="btn-primary">Reach me here →</a>
-          <div class="availability">
-            <span class="dot"></span>Currently @ Goldman Sachs
-          </div>
+  <section class="hero" id="top">
+    <div class="hero-inner page-shell">
+      <h1 class="hero-headline-a ink-large">
+        <span class="hl-desktop">If it doesn’t<br />feel<br />natural,</span>
+        <span class="hl-phone">If it doesn’t<br />feel natural,</span>
+      </h1>
+
+      <div class="hero-center-stage">
+        <div class="hero-portrait-wrap">
+          <img
+            src="/redesign/home/portrait.png"
+            alt="Illustrated halftone ink portrait of Myles Lane"
+            class="hero-portrait"
+            width="502"
+            height="653"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-bubble-wrap">
+          <GreetingBubble />
         </div>
       </div>
-      <div class="portrait-wrap">
-        <div class="portrait-block"></div>
-        <div class="portrait-frame">
-          <video
-            src="/site-assets/images/marquee.mp4"
-            autoplay
-            loop
-            muted
-            playsinline
-            aria-label="Animated illustrated portrait of Myles Lane"
-          ></video>
-        </div>
+
+      <p class="hero-headline-b ink-large" aria-hidden="false">
+        <span class="hl-desktop">then what<br />is the<br />point?</span>
+        <span class="hl-phone">then what is<br />the point?</span>
+      </p>
+
+      <div class="hero-bio">
+        <p>
+          I’m Myles Lane, a Product Designer based in Dallas, TX. I’ve always enjoyed creative
+          problem solving, and now I get paid for it on the HCM Strategy team at Goldman Sachs,
+          working on internal tools from small teams to firmwide experiences.
+        </p>
+        <p>
+          I also like building products outside of work to learn more about design. If you’d like
+          to reach out do so, I’d love to connect.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- SELECTED WORK -->
-  <section id="work" class="section section-divide">
-    <div class="eyebrow">(01) — Selected Work</div>
-    <h2 class="section-h2">Case studies</h2>
-    <div class="work-grid">
-      {work.map((item) => (
-        <a href={item.href} class="work-card">
-          <div class="work-card-head">
-            <div>
-              <div class="work-title">{item.title}</div>
-              <div class="work-cat">{item.category}</div>
+  <!-- PROJECT ROWS -->
+  <section class="projects" id="work" aria-label="Projects">
+    <div class="projects-inner page-shell">
+      {projects.map((project) => (
+        <article class="project-row">
+          <div class="project-about">
+            <div class="project-title-text">
+              <div class="project-title-line">
+                <a href={project.href} class="project-title-link">
+                  <h2 class="project-title ink-title">{project.title}</h2>
+                </a>
+                <span class="project-year">{project.year}</span>
+              </div>
+              <p class="t-body project-desc">{project.description}</p>
             </div>
-            <span class="work-arrow">↗</span>
+
+            <div class="tag-list project-tags">
+              {project.inProgress && <Tag label="In progress" variant="progress" />}
+              {project.tags.map((tag) => (
+                <Tag label={tag} />
+              ))}
+            </div>
           </div>
-          <p class="work-blurb">{item.blurb}</p>
-          <div class="work-tags">{item.tags}</div>
-          <div class="work-tile" style={`background:${item.tile};`}>
-            <img src={item.img} alt={`${item.title} preview`} style={`${item.imgStyle}filter:${item.shadow};`} loading="lazy" />
-          </div>
-        </a>
+
+          <a
+            href={project.href}
+            class={`project-pictures project-pictures--${project.mediaType}`}
+            aria-label={`Open ${project.title} project`}
+          >
+            {project.images.map((img) => (
+              <div class={`project-media-item project-media-item--${project.mediaType}`}>
+                <img src={img.src} alt={img.alt} loading="lazy" />
+              </div>
+            ))}
+          </a>
+        </article>
       ))}
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="section section-divide">
-    <div class="eyebrow">(02) — Experience</div>
-    <h2 class="section-h2">Where I’ve been</h2>
+  <!-- WHERE I'VE BEEN -->
+  <section class="experience" aria-labelledby="experience-heading">
+    <div class="experience-inner page-shell">
+      <h2 id="experience-heading" class="t-section-title ink-title">Where I’ve been</h2>
 
-    <div class="xp-row">
-      <div class="xp-label-col">
-        <div class="xp-label">Work</div>
-        <a href="/resume.pdf" target="_blank" rel="noopener" class="xp-resume">View full CV ↗</a>
-      </div>
-      <div class="xp-list">
-        {experience.map((entry) => (
-          <div class="xp-item">
-            <div>
-              <div class="xp-name">{entry.company}</div>
-              <div class="xp-sub">{entry.role}</div>
-            </div>
-            <div class="xp-dates">{entry.dates}</div>
+      <div class="experience-columns">
+        <!-- Work column -->
+        <div class="xp-col">
+          <h3 class="xp-col-heading">Work</h3>
+          <div class="xp-stops">
+            {workEntries.map((entry, idx) => (
+              <div class={`xp-entry ${idx === 0 ? "xp-entry--first" : ""}`}>
+                <div class="xp-track" aria-hidden="true">
+                  {entry.current && <span class="xp-dot-orange"></span>}
+                  <span class="xp-dot-ring ink-line"></span>
+                  {idx < workEntries.length - 1 && <span class="xp-line ink-line"></span>}
+                </div>
+                <div class="xp-entry-body">
+                  <div class="xp-top-row">
+                    <div class="xp-place">{entry.place}</div>
+                    <div class="xp-dates xp-dates--desktop">{entry.dates}</div>
+                  </div>
+                  <div class="xp-role xp-role--desktop">{entry.roleDesktop}</div>
+                  <div class="xp-role xp-role--phone">
+                    {entry.rolePhoneLine1}
+                    {entry.rolePhoneLine2 && (
+                      <>
+                        <br />
+                        {entry.rolePhoneLine2}
+                      </>
+                    )}
+                  </div>
+                  <div class="xp-dates xp-dates--phone">{entry.dates}</div>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-    </div>
+        </div>
 
-    <div class="xp-row xp-row-edu">
-      <div class="xp-label">Education</div>
-      <div class="xp-list">
-        {education.map((entry) => (
-          <div class="xp-item">
-            <div>
-              <div class="xp-name">{entry.school}</div>
-              <div class="xp-sub">{entry.detail}</div>
-            </div>
-            <div class="xp-dates">{entry.dates}</div>
+        <!-- Education column -->
+        <div class="xp-col">
+          <h3 class="xp-col-heading">Education</h3>
+          <div class="xp-stops">
+            {educationEntries.map((entry, idx) => (
+              <div class={`xp-entry ${idx === 0 ? "xp-entry--first" : ""}`}>
+                <div class="xp-track" aria-hidden="true">
+                  <span class="xp-dot-ring ink-line"></span>
+                  {idx < educationEntries.length - 1 && <span class="xp-line ink-line"></span>}
+                </div>
+                <div class="xp-entry-body">
+                  <div class="xp-top-row">
+                    <div class="xp-place">{entry.place}</div>
+                    <div class="xp-dates xp-dates--desktop">{entry.dates}</div>
+                  </div>
+                  <div class="xp-role xp-role--desktop">{entry.roleDesktop}</div>
+                  <div class="xp-role xp-role--phone">
+                    {entry.rolePhoneLine1}
+                    {entry.rolePhoneLine2 && (
+                      <>
+                        <br />
+                        {entry.rolePhoneLine2}
+                      </>
+                    )}
+                  </div>
+                  <div class="xp-dates xp-dates--phone">{entry.dates}</div>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
+      </div>
+
+      <div class="cv-link-wrap">
+        <a href="/resume.pdf" target="_blank" rel="noopener" class="underlined-link">
+          <span class="underlined-link-text">View full CV</span>
+          <svg
+            class="underlined-link-svg ink-line"
+            viewBox="0 -4 107 16"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 4.5c29-1.5 69 1 105-1"
+              stroke="#17243F"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section section-divide">
-    <div class="eyebrow">(03) — About</div>
-    <div class="about-grid">
-      <div>
-        <h2 class="section-h2">A little about me</h2>
-        <p class="about-p">
+  <!-- A LITTLE ABOUT ME -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="about-inner page-shell">
+      <div class="about-text">
+        <h2 id="about-heading" class="t-section-title ink-title">A little about me</h2>
+        <p class="t-body about-p">
           I’m a Houston-born, Dallas-based product designer with a lifelong love for making things.
           My path ran from sketching portraits as a kid, to graphic design in high school, to
           animation and digital art at SCAD, where I found UX and fell hard for crafting
           experiences people genuinely enjoy.
         </p>
-        <p class="about-p">
+        <p class="t-body about-p">
           Outside of work I’m a devoted movie person (always updating my Letterboxd) and I build
           playlists to match just about any mood.
         </p>
-        <div class="about-meta">
-          <div><div class="about-meta-k">Based in</div><div class="about-meta-v">Dallas, TX</div></div>
-          <div><div class="about-meta-k">Always</div><div class="about-meta-v">Movies &amp; playlists</div></div>
-          <div><div class="about-meta-k">Lately</div><div class="about-meta-v">AI product design</div></div>
-        </div>
       </div>
-      <div class="portrait-wrap">
-        <div class="portrait-block portrait-block-sm"></div>
-        <div class="portrait-frame portrait-frame-sm">
+
+      <div class="about-photo-facts">
+        <div class="about-photo-wrap">
           <img
-            src="/site-assets/images/05-childhood-pirate-photo.jpg"
-            alt="Myles as a kid in a pirate hat"
-            style="object-position:50% 30%;"
+            src="/redesign/home/kid-photo-framed.png"
+            alt="Myles as a kid wearing a pirate hat and mustache"
+            class="about-photo"
+            width="428"
+            height="528"
             loading="lazy"
           />
         </div>
+
+        <dl class="about-facts">
+          {facts.map((fact) => (
+            <div class="about-fact">
+              <dt class="fact-label">{fact.label}</dt>
+              <dd class="fact-value">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   </section>
-</Base>
+</RedesignLayout>
 
 <style>
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: 8px;
-  }
-
-  /* HERO */
+  /* ================= HERO (DESKTOP 1440px EXACT PROPORTIONS) ================= */
   .hero {
-    padding: 76px 0 84px;
+    width: 100%;
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.18fr 0.82fr;
-    gap: 60px;
-    align-items: center;
+
+  .hero-inner {
+    position: relative;
+    min-height: 711px;
   }
-  .hero .eyebrow {
-    margin-bottom: 22px;
-  }
-  .hero-h1 {
-    font-weight: 700;
-    font-size: clamp(40px, 5.2vw, 66px);
+
+  .hero-headline-a,
+  .hero-headline-b {
+    margin: 0;
+    font-size: clamp(54px, 5.555vw, 80px);
+    font-weight: 900;
     line-height: 1.02;
-    letter-spacing: -0.025em;
-    margin: 0 0 26px;
-  }
-  .accent {
-    color: var(--color-accent);
-  }
-  .hero-lede {
-    font-family: var(--font-body);
-    font-size: 18px;
-    line-height: 1.62;
-    color: var(--color-navy-muted);
-    max-width: 48ch;
-    margin: 0 0 30px;
-  }
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-  .btn-primary {
-    background: var(--color-navy);
-    color: var(--color-cream);
-    padding: 14px 24px;
-    border-radius: 11px;
-    font-weight: 600;
-    font-size: 16px;
-  }
-  .btn-primary:hover {
-    background: var(--color-accent);
-    color: var(--color-cream);
-  }
-  .availability {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--color-navy-soft);
-  }
-  .availability .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    display: inline-block;
+    letter-spacing: -1px;
+    color: var(--navy);
   }
 
-  /* PORTRAIT (hero + about) */
-  .portrait-wrap {
-    position: relative;
-  }
-  .portrait-block {
+  .hero-headline-a {
     position: absolute;
-    inset: -16px -16px auto auto;
-    width: 100%;
-    height: 100%;
-    background: var(--color-accent);
-    border-radius: 20px;
-    z-index: 0;
+    left: var(--space-page);
+    top: 9px;
+    z-index: 3;
   }
-  .portrait-frame {
-    position: relative;
-    z-index: 1;
-    aspect-ratio: 4 / 5;
-    width: 100%;
-    border-radius: 20px;
-    overflow: hidden;
-    background: #eae6da;
-    border: 1px solid var(--color-navy);
-  }
-  .portrait-frame img,
-  .portrait-frame video {
+
+  .hero-headline-b {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .portrait-block-sm,
-  .portrait-frame-sm {
-    border-radius: 18px;
-  }
-  .portrait-frame-sm {
-    background: #ece7d6;
-    border-color: var(--color-navy-rule);
+    /* At 1440px, x=979 is 259px right of center (720 + 259) */
+    left: calc(50% + 259px);
+    top: 384px;
+    z-index: 3;
   }
 
-  /* SECTIONS */
-  .section {
-    padding: 40px 0 84px;
-  }
-  .section-divide {
-    border-top: 1px solid var(--color-navy-rule);
-  }
-  .section-h2 {
-    font-weight: 600;
-    font-size: clamp(28px, 3.4vw, 40px);
-    letter-spacing: -0.02em;
-    margin: 0 0 36px;
+  .hl-phone {
+    display: none;
   }
 
-  /* WORK */
-  .work-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-  }
-  .work-card {
-    background: var(--color-card);
-    border: 1px solid var(--color-navy-rule);
-    border-radius: 18px;
-    padding: 30px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .work-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 18px 40px rgba(23, 36, 63, 0.13);
-    color: inherit;
-  }
-  .work-card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 14px;
-  }
-  .work-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 26px;
-    letter-spacing: -0.02em;
-  }
-  .work-cat {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-navy-faint);
-    margin-top: 4px;
-  }
-  .work-arrow {
-    font-size: 22px;
-    color: var(--color-accent);
-  }
-  .work-blurb {
-    font-family: var(--font-body);
-    font-size: 15.5px;
-    line-height: 1.55;
-    color: var(--color-navy-muted);
-    margin: 0 0 18px;
-  }
-  .work-tags {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--color-navy-faint);
-    margin-bottom: 22px;
-  }
-  .work-tile {
-    margin: auto -30px -30px;
-    height: 300px;
+  .hero-center-stage {
     position: relative;
-    overflow: hidden;
+    width: 100%;
+    height: 711px;
   }
-  .work-tile img {
+
+  .hero-portrait-wrap {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    display: block;
+    top: 7px;
+    width: min(502px, 34.86vw);
+    z-index: 1;
   }
 
-  /* EXPERIENCE */
-  .xp-row {
+  .hero-portrait {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-bubble-wrap {
+    position: absolute;
+    /* At 1440px, x=1000 is 280px right of center (720 + 280) */
+    left: calc(50% + min(280px, 19.44vw));
+    top: 69px;
+    z-index: 4;
+  }
+
+  .hero-bio {
+    position: absolute;
+    left: var(--space-page);
+    top: 366px;
+    width: min(396px, 28.5vw);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 3;
+  }
+
+  .hero-bio p {
+    margin: 0;
+    font-size: var(--text-intro);
+    font-weight: 500;
+    line-height: var(--text-intro-lh);
+    color: var(--navy);
+  }
+
+  /* Fluid desktop mid-sizes (861px–1380px) so hero never overlaps */
+  @media (max-width: 1380px) and (min-width: 861px) {
+    .hero-inner,
+    .hero-center-stage {
+      min-height: clamp(540px, 49.4vw, 711px);
+      height: clamp(540px, 49.4vw, 711px);
+    }
+
+    .hero-headline-b {
+      left: calc(50% + 18vw);
+      top: 53.5%;
+    }
+
+    .hero-bio {
+      top: 51%;
+      font-size: 16.5px;
+    }
+
+    .hero-bio p {
+      font-size: clamp(15px, 1.25vw, 18px);
+    }
+  }
+
+  /* ================= PROJECT ROWS ================= */
+  .projects-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+    padding-top: 64px;
+    padding-bottom: 104px;
+  }
+
+  .project-row {
     display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 32px;
-    margin-bottom: 48px;
-  }
-  .xp-row-edu {
-    margin-bottom: 0;
-  }
-  .xp-label-col {
-    padding-top: 18px;
-  }
-  .xp-label {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-navy-subtle);
-  }
-  .xp-row-edu .xp-label {
-    padding-top: 18px;
-  }
-  .xp-resume {
-    display: inline-flex;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 636fr);
+    column-gap: clamp(40px, 9.44vw, 136px);
     align-items: center;
-    gap: 6px;
-    margin-top: 12px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-accent);
-    border-bottom: 1px solid rgb(217 102 59 / 0.4);
-    padding-bottom: 2px;
   }
-  .xp-resume:hover {
-    color: var(--color-accent);
-    border-bottom-color: var(--color-accent);
+
+  .project-about {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
-  .xp-item {
+
+  .project-title-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .project-title-line {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .project-title-link {
+    display: inline-block;
+    transition: opacity 160ms ease;
+  }
+
+  .project-title-link:hover {
+    opacity: 0.78;
+  }
+
+  .project-title {
+    margin: 0;
+    font-size: var(--text-title);
+    font-weight: 900;
+    line-height: var(--text-title-lh);
+    letter-spacing: var(--text-title-ls);
+    color: var(--navy);
+  }
+
+  .project-year {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--navy-soft);
+  }
+
+  .project-desc {
+    max-width: 540px;
+  }
+
+  .project-tags {
+    max-width: 440px;
+  }
+
+  .project-pictures {
+    display: block;
+    transition: transform 220ms ease;
+  }
+
+  .project-pictures:hover {
+    transform: translateY(-2px);
+  }
+
+  .project-pictures--phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Exported homepage phones include slight transparent shadow margin (~25%),
+       so negative margin compensation aligns visual phone bezels at exact 36px gap */
+    gap: 0;
+    margin: -18px -22px -28px;
+  }
+
+  .project-media-item--phones img {
+    width: 100%;
+    height: auto;
+  }
+
+  .project-pictures--macbook {
+    margin: -10px -12px;
+  }
+
+  .project-media-item--macbook img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ================= WHERE I'VE BEEN ================= */
+  .experience-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 48px;
+    padding-bottom: 0;
+  }
+
+  .experience-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 636fr);
+    column-gap: clamp(40px, 9.44vw, 136px);
+    align-items: start;
+  }
+
+  .xp-col {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+
+  .xp-col-heading {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--navy-soft);
+  }
+
+  .xp-stops {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .xp-entry {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: stretch;
+  }
+
+  .xp-track {
+    position: relative;
+    width: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .xp-dot-orange {
+    position: absolute;
+    top: 7.5px;
+    left: 3.5px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--orange);
+    z-index: 0;
+  }
+
+  .xp-dot-ring {
+    position: relative;
+    margin-top: 4.5px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 2.8px solid var(--navy);
+    background: transparent;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .xp-line {
+    position: absolute;
+    top: 21.5px;
+    bottom: -36.5px;
+    left: 50%;
+    width: 2.6px;
+    transform: translateX(-50%);
+    background: var(--navy);
+    border-radius: 2px;
+    z-index: 1;
+  }
+
+  .xp-entry-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .xp-top-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 20px;
-    padding: 18px 0;
-    border-top: 1px solid var(--color-navy-rule);
+    gap: 16px;
   }
-  .xp-name {
-    font-weight: 700;
+
+  .xp-dates--phone {
+    display: none;
+  }
+
+  .xp-place {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+    color: var(--navy);
+  }
+
+  .xp-role {
     font-size: 18px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--navy-soft);
   }
-  .xp-sub {
-    color: var(--color-navy-soft);
-    font-size: 15px;
-    margin-top: 2px;
+
+  .xp-role--phone {
+    display: none;
   }
+
   .xp-dates {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--color-navy-soft);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--navy-soft);
     white-space: nowrap;
   }
 
-  /* ABOUT */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 56px;
-    align-items: start;
-  }
-  .about-p {
-    font-family: var(--font-body);
-    font-size: 17.5px;
-    line-height: 1.65;
-    color: var(--color-navy-strong);
-    margin: 0 0 18px;
-    max-width: 54ch;
-  }
-  .about-p:last-of-type {
-    margin-bottom: 0;
-  }
-  .about-meta {
-    display: flex;
-    gap: 36px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-  }
-  .about-meta-k {
-    color: var(--color-navy-subtle);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 5px;
-  }
-  .about-meta-v {
-    font-weight: 700;
-    font-size: 14px;
+  .cv-link-wrap {
+    padding-top: 0;
   }
 
-  /* RESPONSIVE */
-  @media (max-width: 820px) {
-    .hero-grid,
-    .about-grid {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-    .about-grid .portrait-wrap {
-      max-width: 360px;
-    }
-    .work-grid {
-      grid-template-columns: 1fr;
-    }
+  .underlined-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    color: var(--navy);
+    transition: opacity 160ms ease;
   }
-  @media (max-width: 600px) {
-    .hero {
-      padding: 48px 0 64px;
+
+  .underlined-link:hover {
+    opacity: 0.72;
+  }
+
+  .underlined-link-text {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .underlined-link-svg {
+    width: 100%;
+    height: 10px;
+    margin-top: -1px;
+    overflow: visible;
+  }
+
+  /* ================= A LITTLE ABOUT ME ================= */
+  .about-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 636fr);
+    column-gap: clamp(40px, 9.44vw, 136px);
+    align-items: center;
+    padding-top: 136px;
+    padding-bottom: 128px;
+  }
+
+  .about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-p {
+    max-width: 500px;
+  }
+
+  .about-photo-facts {
+    display: flex;
+    align-items: flex-end;
+    gap: 48px;
+  }
+
+  .about-photo-wrap {
+    flex: 0 1 414px;
+    margin: -14px 0 -14px -14px;
+  }
+
+  .about-photo {
+    width: 100%;
+    height: auto;
+  }
+
+  .about-facts {
+    margin: 0;
+    padding: 0 0 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    flex-shrink: 0;
+  }
+
+  .about-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .fact-label {
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--navy-soft);
+  }
+
+  .fact-value {
+    margin: 0;
+    font-size: var(--text-strong);
+    font-weight: 700;
+    line-height: var(--text-strong-lh);
+    color: var(--navy);
+  }
+
+  /* ================= PHONE LAYOUT (<= 860px, DRAWN AT 402px) ================= */
+  @media (max-width: 860px) {
+    .hero-inner {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
-    .section {
-      padding: 36px 0 64px;
+
+    .hl-desktop {
+      display: none;
     }
-    .xp-row {
-      grid-template-columns: 1fr;
-      gap: 12px;
+
+    .hl-phone {
+      display: inline;
     }
-    .xp-label-col {
+
+    .hero-headline-a,
+    .hero-headline-b {
+      position: static;
+      font-size: clamp(46px, 14.4vw, 58px);
+      letter-spacing: -0.7px;
+    }
+
+    .hero-center-stage {
+      height: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 17px;
+      margin-bottom: 9px;
+    }
+
+    .hero-portrait-wrap {
+      position: static;
+      transform: none;
+      width: 196px;
+      flex-shrink: 0;
+      margin-left: -9px;
+    }
+
+    .hero-bubble-wrap {
+      position: static;
+      margin-top: 25px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .hero-bio {
+      position: static;
+      width: 100%;
+      padding-top: 22px;
+      gap: 14px;
+    }
+
+    .projects-inner {
+      gap: 76px;
+      padding-top: 68px;
+      padding-bottom: 92px;
+    }
+
+    .project-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 28px;
+    }
+
+    .project-about {
+      gap: 20px;
+    }
+
+    .project-title-text {
+      gap: 8px;
+    }
+
+    .project-title-line {
+      gap: 8px;
+    }
+
+    .project-year {
+      font-size: 16px;
+    }
+
+    .project-pictures--phones {
+      margin: -12px -12px -18px;
+    }
+
+    .project-pictures--macbook {
+      margin: -6px -6px;
+    }
+
+    .experience-inner {
+      gap: 28px;
       padding-top: 0;
+    }
+
+    .experience-columns {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .xp-col {
+      gap: 15px;
+    }
+
+    .xp-col-heading {
+      font-size: 17px;
+    }
+
+    .xp-stops {
+      gap: 22px;
+    }
+
+    .xp-entry {
+      column-gap: 16px;
+    }
+
+    .xp-line {
+      bottom: -26.5px;
+    }
+
+    .xp-entry-body {
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .xp-role--desktop {
+      display: none;
+    }
+
+    .xp-role--phone {
+      display: block;
+      font-size: 17px;
+    }
+
+    .xp-dates--desktop {
+      display: none;
+    }
+
+    .xp-dates--phone {
+      display: block;
+      font-size: 17px;
+    }
+
+    .cv-link-wrap {
+      padding-top: 8px;
+    }
+
+    .underlined-link-text {
+      font-size: 17px;
+    }
+
+    .about-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+      padding-top: 72px;
+      padding-bottom: 76px;
+    }
+
+    .about-text {
+      gap: 14px;
+    }
+
+    .about-photo-facts {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+    }
+
+    .about-photo-wrap {
+      flex: none;
+      width: calc(100% + 18px);
+      max-width: 374px;
+      margin: -10px 0 -10px -10px;
+    }
+
+    .about-facts {
+      padding-bottom: 0;
+      gap: 10px;
+    }
+
+    .about-fact {
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+    }
+
+    .fact-label {
+      width: 88px;
+      flex-shrink: 0;
     }
   }
 </style>

@@ -1,0 +1,166 @@
+---
+// Global Footer — exact desktop (1440px) and phone (402px) variants from portfolio-redesign.pen
+---
+
+<footer class="site-footer">
+  <div class="site-footer-inner page-shell">
+    <h2 class="footer-closing ink-large">
+      <span class="closing-desktop">Like my stuff? Let’s talk about it.</span>
+      <span class="closing-phone">Like my stuff?<br />Let’s talk<br />about it.</span>
+    </h2>
+
+    <div class="footer-contact-row">
+      <div class="footer-email-col">
+        <a href="mailto:myleslane00@gmail.com" class="footer-email">myleslane00@gmail.com</a>
+      </div>
+
+      <div class="footer-right-col">
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener">CV</a>
+          <a href="https://www.linkedin.com/in/myleslane00" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+        <div class="footer-copy">© 2027 Myles Lane</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    width: 100%;
+    background: var(--white);
+  }
+
+  .site-footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 41px;
+    padding-top: 24px;
+    padding-bottom: 64px;
+  }
+
+  .footer-closing {
+    margin: 0;
+    font-size: clamp(44px, 5.15vw, 75px);
+    font-weight: 900;
+    line-height: var(--text-closing-lh);
+    letter-spacing: 0.4px;
+    color: var(--navy);
+  }
+
+  .closing-phone {
+    display: none;
+  }
+
+  .footer-contact-row {
+    display: grid;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 636fr);
+    column-gap: clamp(40px, 9.44vw, 136px);
+    align-items: center;
+  }
+
+  .footer-email-col {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-email {
+    font-size: var(--text-name);
+    font-weight: 800;
+    line-height: var(--text-name-lh);
+    letter-spacing: var(--text-name-ls);
+    color: var(--navy);
+    transition: opacity 160ms ease;
+  }
+
+  .footer-email:hover {
+    opacity: 0.65;
+  }
+
+  .footer-right-col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 3px;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .footer-links a {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.24;
+    color: var(--navy);
+    transition: opacity 160ms ease;
+  }
+
+  .footer-links a:hover {
+    opacity: 0.65;
+  }
+
+  .footer-copy {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.24;
+    color: var(--navy-soft);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .site-footer-inner {
+      gap: 40px;
+      padding-top: 0;
+      padding-bottom: 40px;
+    }
+
+    .footer-closing {
+      font-size: var(--text-closing);
+    }
+
+    .closing-desktop {
+      display: none;
+    }
+
+    .closing-phone {
+      display: inline;
+    }
+
+    .footer-contact-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .footer-email-col {
+      min-height: 44px;
+    }
+
+    .footer-right-col {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding-top: 0;
+      width: 100%;
+    }
+
+    .footer-links {
+      min-height: 44px;
+      gap: 28px;
+    }
+
+    .footer-copy {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 16px;
+    }
+  }
+</style>
