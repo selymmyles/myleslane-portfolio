@@ -2,6 +2,7 @@
 import RedesignLayout from "../../layouts/RedesignLayout.astro";
 import Tag from "../../components/redesign/Tag.astro";
 import NextProject from "../../components/redesign/NextProject.astro";
+import PhoneVideo from "../../components/redesign/PhoneVideo.astro";
 
 const heroTags = ["iPhone app", "Product design", "SwiftUI", "Live Activities", "Voice search"];
 
@@ -323,12 +324,14 @@ const lessons = [
 
         <div class="ut-park-step">
           <div class="ut-park-phone-wrap">
-            <img
-              src="/redesign/uptown-trolley/park-ride-here.png"
-              alt="Uptown Trolley stop sheet for St. Paul & Woodall Rodgers with Ride Here button"
-              class="ut-phone-img device-shadow"
-              loading="lazy"
-            />
+            <div class="ut-phone-img device-shadow">
+              <PhoneVideo
+                src="/redesign/uptown-trolley/park-ride-here.mp4"
+                poster="/redesign/uptown-trolley/park-ride-here.png"
+                alt="Uptown Trolley stop sheet for St. Paul & Woodall Rodgers tapping Ride Here into an active trip"
+                variant="step"
+              />
+            </div>
           </div>
           <div class="ut-park-step-words">
             <h3 class="t-step-name">Tap Ride Here</h3>

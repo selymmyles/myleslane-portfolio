@@ -1,0 +1,172 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  alt: string;
+  variant?: "hero" | "step";
+  class?: string;
+  fetchpriority?: "high" | "low" | "auto";
+}
+
+const {
+  src,
+  poster,
+  alt,
+  variant = "step",
+  class: className = "",
+  fetchpriority = "auto",
+} = Astro.props;
+
+const bezelSrc =
+  variant === "hero"
+    ? "/redesign/bezel-hero.png"
+    : "/redesign/bezel-step.png";
+---
+
+<div class={`phone-video-shell ${className}`} data-phone-video>
+  <img
+    src={poster}
+    alt={alt}
+    class="phone-video-poster"
+    loading={fetchpriority === "high" ? "eager" : "lazy"}
+    fetchpriority={fetchpriority}
+  />
+  <video
+    class="phone-video-el"
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-hidden="true"
+    tabindex="-1"
+    data-loop-video
+  >
+    <source src={src} type="video/mp4" />
+  </video>
+  <img
+    src={bezelSrc}
+    alt=""
+    aria-hidden="true"
+    class="phone-video-bezel"
+    loading={fetchpriority === "high" ? "eager" : "lazy"}
+  />
+</div>
+
+<script>
+  function initPhoneVideos() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const shells = Array.from(document.querySelectorAll<HTMLElement>("[data-phone-video]"));
+    if (!shells.length) return;
+
+    const pauseAll = () => {
+      for (const shell of shells) {
+        const video = shell.querySelector<HTMLVideoElement>("[data-loop-video]");
+        if (!video) continue;
+        video.pause();
+        shell.classList.remove("is-playing");
+      }
+    };
+
+    const tryPlay = (shell: HTMLElement, video: HTMLVideoElement) => {
+      if (reducedMotion.matches) return;
+      const p = video.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          shell.classList.add("is-playing");
+        }).catch(() => {});
+      }
+    };
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (reducedMotion.matches) return;
+          for (const entry of entries) {
+            const shell = entry.target as HTMLElement;
+            const video = shell.querySelector<HTMLVideoElement>("[data-loop-video]");
+            if (!video) continue;
+            if (entry.isIntersecting) {
+              tryPlay(shell, video);
+            } else {
+              video.pause();
+            }
+          }
+        },
+        { rootMargin: "120px", threshold: 0.15 }
+      );
+
+      for (const shell of shells) {
+        const video = shell.querySelector<HTMLVideoElement>("[data-loop-video]");
+        if (!video) continue;
+        video.addEventListener("playing", () => {
+          if (!reducedMotion.matches) shell.classList.add("is-playing");
+        });
+        io.observe(shell);
+      }
+    }
+
+    reducedMotion.addEventListener("change", (ev) => {
+      if (ev.matches) {
+        pauseAll();
+      } else {
+        for (const shell of shells) {
+          const rect = shell.getBoundingClientRect();
+          const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+          const video = shell.querySelector<HTMLVideoElement>("[data-loop-video]");
+          if (inView && video) tryPlay(shell, video);
+        }
+      }
+    });
+  }
+
+  initPhoneVideos();
+</script>
+
+<style>
+  .phone-video-shell {
+    position: relative;
+    display: block;
+    width: 100%;
+    line-height: 0;
+  }
+
+  .phone-video-poster {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .phone-video-el {
+    position: absolute;
+    left: 4.35%;
+    top: 1.78%;
+    width: 91.3%;
+    height: 96.45%;
+    object-fit: cover;
+    border-radius: 12.6% / 6%;
+    opacity: 0;
+    transition: opacity 240ms ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .phone-video-shell.is-playing .phone-video-el {
+    opacity: 1;
+  }
+
+  .phone-video-bezel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .phone-video-el,
+    .phone-video-bezel {
+      display: none !important;
+    }
+  }
+</style>

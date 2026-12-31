@@ -3,6 +3,7 @@ import RedesignLayout from "../../layouts/RedesignLayout.astro";
 import Tag from "../../components/redesign/Tag.astro";
 import NextProject from "../../components/redesign/NextProject.astro";
 import ConfettiCanvas from "../../components/redesign/ConfettiCanvas.astro";
+import PhoneVideo from "../../components/redesign/PhoneVideo.astro";
 import { generatePaperPaths, generateSawtoothEdge, type PaperKind } from "../../lib/papers";
 
 const heroTags = ["iPhone app", "Product design", "SwiftUI", "AI capture", "Design system"];
@@ -34,10 +35,17 @@ const fourWays = [
   },
 ];
 
-const saveAndForget = [
+const saveAndForget: Array<{
+  img: string;
+  video?: string;
+  alt: string;
+  name: string;
+  text: string;
+}> = [
   {
     img: "/redesign/gift-spot/step-sort-later.png",
-    alt: "Gift Spot To file inbox with one-tap shelf suggestions",
+    video: "/redesign/gift-spot/step-sort-later.mp4",
+    alt: "Gift Spot To file inbox filing saved gift ideas to shelves with one tap",
     name: "Sort it out later",
     text: "No time to pick a person? It waits in To file, and one tap puts it on the right shelf.",
   },
@@ -330,12 +338,23 @@ const rowBottomEdge = generateSawtoothEdge(636, 12, 6.5, "bottom");
         {saveAndForget.map((step) => (
           <div class="gs-step">
             <div class="gs-step-phone-wrap">
-              <img
-                src={step.img}
-                alt={step.alt}
-                class="gs-step-phone device-shadow"
-                loading="lazy"
-              />
+              {step.video ? (
+                <div class="gs-step-phone device-shadow">
+                  <PhoneVideo
+                    src={step.video}
+                    poster={step.img}
+                    alt={step.alt}
+                    variant="step"
+                  />
+                </div>
+              ) : (
+                <img
+                  src={step.img}
+                  alt={step.alt}
+                  class="gs-step-phone device-shadow"
+                  loading="lazy"
+                />
+              )}
             </div>
             <div class="gs-step-words">
               <h3 class="t-step-name">{step.name}</h3>
