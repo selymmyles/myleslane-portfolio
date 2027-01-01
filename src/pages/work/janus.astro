@@ -35,10 +35,10 @@ const cloudkitChoices = ["Supabase", "Firebase", "Local-only Room"];
         <div class="jn-hero-right">
           <p class="t-intro">
             Janus is the Roman god with two faces, and this app has two as well: iPhone and Android.
-            It will house both in one place, so you don’t have to go back and forth between Xcode
+            It brings both platforms into one workspace so you don’t have to bounce between Xcode
             and Android Studio, or pick just one.
           </p>
-          <p class="t-intro jn-part-desktop">I’m leading the design and directing AI to build it.</p>
+          <p class="t-intro jn-part-desktop">I’m leading the product design and directing AI to build it.</p>
           <div class="tag-list jn-tags-desktop">
             {heroTags.map((tag) => (
               <Tag label={tag} />
@@ -97,7 +97,7 @@ const cloudkitChoices = ["Supabase", "Firebase", "Local-only Room"];
 
       <!-- On phone, "my part" paragraph and tags appear below the MacBook -->
       <div class="jn-hero-below-phone">
-        <p class="t-intro">I’m leading the design and directing AI to build it.</p>
+        <p class="t-intro">I’m leading the product design and directing AI to build it.</p>
         <div class="tag-list">
           {heroTags.map((tag) => (
             <Tag label={tag} />
@@ -124,8 +124,9 @@ const cloudkitChoices = ["Supabase", "Firebase", "Local-only Room"];
           <figcaption class="jn-closeup-words">
             <h3 class="jn-closeup-heading">Stay in line or break away</h3>
             <p class="t-caption">
-              Each side follows its own design system. When you break away on purpose, like with the
-              trolley’s status box, Janus will keep track.
+              Each platform follows its own native design system. When you keep a custom brand
+              component across platforms, like Uptown Trolley’s status pill, Janus tracks the
+              exception so nothing drifts.
             </p>
           </figcaption>
         </figure>
@@ -193,8 +194,9 @@ const cloudkitChoices = ["Supabase", "Firebase", "Local-only Room"];
           <figcaption class="jn-closeup-words">
             <h3 class="jn-closeup-heading">A match for the other side</h3>
             <p class="t-caption">
-              Apple has WeatherKit and Android has nothing like it built in. When that happens,
-              Janus will suggest an alternative.
+              Apple ships frameworks like WeatherKit and CloudKit with no 1-to-1 built-in Android
+              equivalent. Janus maps automatic swaps where clear equivalents exist and flags
+              architecture choices that need your call.
             </p>
           </figcaption>
         </figure>

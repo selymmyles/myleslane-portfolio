@@ -11,28 +11,28 @@ const morningSteps = [
   {
     img: "/redesign/uptown-trolley/morning-leave.png",
     alt: "Uptown Trolley Live Activity on the iPhone Lock Screen showing 3 min to your stop and Trolley 186",
-    time: "7:12",
+    time: "01",
     name: "Leave",
-    text: "Your phone tells you it’s time to go, even while it’s locked.",
+    text: "Your phone lets you know it’s time to go, even while it’s locked.",
   },
   {
     img: "/redesign/uptown-trolley/morning-walk.png",
-    alt: "Uptown Trolley 7:13 walking screen showing 4 min to your stop",
-    time: "7:13",
+    alt: "Uptown Trolley walking screen showing 4 min to your stop and Trolley 122 5 min away",
+    time: "02",
     name: "Walk",
     text: "How long your walk is, and how far away the trolley is.",
   },
   {
     img: "/redesign/uptown-trolley/morning-wait.png",
-    alt: "Uptown Trolley 7:17 waiting screen showing 3 min wait",
-    time: "7:17",
+    alt: "Uptown Trolley waiting screen showing 3 min wait for Trolley 122",
+    time: "03",
     name: "Wait",
-    text: "When it gets here, so you can stop looking down the street.",
+    text: "When it arrives, so you can stop looking down the street.",
   },
   {
     img: "/redesign/uptown-trolley/morning-ride.png",
-    alt: "Uptown Trolley 7:21 riding screen showing 14 min ride",
-    time: "7:21",
+    alt: "Uptown Trolley riding screen showing 5 min ride to St. Paul & Woodall Rodgers",
+    time: "04",
     name: "Ride",
     text: "Where to get off, and when you’ll be there.",
   },
@@ -46,12 +46,12 @@ const honestNotes = [
   },
   {
     name: "It’s guessing.",
-    text: "7169 is resting at the end of the line, and nobody knows exactly when it’ll leave. The ~ means about.",
+    text: "7169 is waiting at the end of the line, so nobody knows exactly when it’ll depart. The ~ means about.",
     arrowPath: "M76 16c-22 7-46 9-68 4m13-12l-13 12 15 9",
   },
   {
     name: "It won’t guess.",
-    text: "754 is stopped on the tracks, so there’s no number at all.",
+    text: "754 is stopped on the tracks, so the app hides the countdown instead of guessing.",
     arrowPath: "M76 20c-20 6-44 6-68-2m14-10l-14 10 13 11",
   },
 ];
@@ -68,7 +68,7 @@ const followedCloseups: Array<{
     img: "/redesign/uptown-trolley/closeup-lock-screen.png",
     alt: "Uptown Trolley Live Activity on the iPhone Lock Screen",
     name: "Lock Screen",
-    text: "It shows up when your commute starts and leaves when you get off.",
+    text: "Appears automatically when your commute starts and clears once you arrive.",
   },
   {
     img: "/redesign/uptown-trolley/closeup-dynamic-island.png",
@@ -76,13 +76,13 @@ const followedCloseups: Array<{
     frameSrc: "/redesign/ink-frame-closeup.png",
     alt: "Uptown Trolley Live Activity expanding from compact to full view inside the Dynamic Island",
     name: "Dynamic Island",
-    text: "It follows you into other apps. It’s black because Apple keeps the island that way.",
+    text: "Follows you into other apps and expands on a press. It stays black to match Apple’s system rules.",
   },
   {
     img: "/redesign/uptown-trolley/closeup-widget.png",
     alt: "Uptown Trolley Home Screen widget showing next trolley and last updated time",
     name: "Home Screen widget",
-    text: "It shows the next trolley at your stop. A widget can’t run live, so it says when it last updated.",
+    text: "Shows the next trolley at your stop. Because iOS widgets can’t update continuously, it always shows when it last refreshed.",
   },
 ];
 
@@ -90,22 +90,22 @@ const lessons = [
   {
     titleDesktop: "You can feel when\nsomething isn’t native",
     titlePhone: "You can feel when something isn’t native",
-    text: "The app looked right before it felt right. The difference was in how things move: the title that shrinks the moment it reaches the top, the search bar that stops and sticks exactly where it should, the sheet that slides away when the next one comes up.",
+    text: "The app looked right before it felt right. The real difference was motion: a title that shrinks the moment it hits the top, a search bar that pins cleanly into place, and a sheet that glides aside as the next one rises.",
   },
   {
     titleDesktop: "On your Lock Screen,\nI’m a guest",
     titlePhone: "On your Lock Screen, I’m a guest",
-    text: "Inside the app, I decide what you see. Your Lock Screen is yours, so Apple only wants things on it that have a clear start and end. I went one step further: if live tracking goes down, the card leaves instead of hogging the space.",
+    text: "Inside the app, I control the canvas. Your Lock Screen is yours, so Apple limits Live Activities to moments with a clear start and end. I went one step further: if live tracking drops, the card dismisses itself instead of showing stale info.",
   },
   {
     titleDesktop: "Two times side by side\nlook like a transfer",
     titlePhone: "Two times side by side look like a transfer",
-    text: "Put two numbers next to each other and people try to connect them, even when they have nothing to do with each other. So the card has one big number, for the step you’re on, and everything else stays small below it.",
+    text: "Put two countdowns next to each other and people try to connect them, even when they’re unrelated. Giving the current step one hero number and keeping everything else secondary solved the confusion immediately.",
   },
   {
     titleDesktop: "I design better once\nit’s on my phone",
     titlePhone: "I design better once it’s on my phone",
-    text: "I start on a canvas, turn the colors, type and spacing into code so nothing drifts, and keep designing from there. Using it for real is how I realized it should show your work stop while you’re at work, in case you want to head home for lunch.",
+    text: "I start on a canvas, turn the colors, type, and spacing into code so nothing drifts, and keep iterating on a real device. Using it on actual rides is how I realized it should surface your return stop while you’re at work, in case you want to head home for lunch.",
   },
 ];
 ---
@@ -126,7 +126,7 @@ const lessons = [
       </div>
 
       <p class="t-intro ut-intro-1-phone">
-        A free iPhone app for the MATA trolley, which runs through Uptown into the Arts District.
+        A free iPhone app for Dallas’s MATA trolley, connecting Uptown and the Arts District.
       </p>
 
       <div class="ut-hero-phone-col">
@@ -143,15 +143,14 @@ const lessons = [
       <div class="ut-hero-right">
         <div class="ut-intro-stack">
           <p class="t-intro ut-intro-1-desktop">
-            A free iPhone app for the MATA trolley, which runs through Uptown into the Arts
-            District.
+            A free iPhone app for Dallas’s MATA trolley, connecting Uptown and the Arts District.
           </p>
           <p class="t-intro">
-            I made it for two reasons. I wanted to get into the mind of an Apple product designer,
-            so I built a real app with their design system. And riders needed it, because the two
-            apps out there were either inaccurate or missing key features.
+            I built it for two reasons. First, I wanted to think like an Apple product designer by
+            shipping a real app inside their design system. Second, Dallas riders needed it: the
+            existing apps were either inaccurate or missing core commute features.
           </p>
-          <p class="t-intro">I led the design and directed AI to build it.</p>
+          <p class="t-intro">I led the product design and directed AI to build it.</p>
         </div>
 
         <div class="tag-list ut-hero-tags">
@@ -168,12 +167,12 @@ const lessons = [
     <div class="ut-section-inner page-shell">
       <div class="section-header ut-morning-header">
         <h2 class="t-section-title ink-title">
-          <span class="h-desktop">All the important info up front</span>
-          <span class="h-phone">All the important<br />info up front</span>
+          <span class="h-desktop">Every step of the trip, up front</span>
+          <span class="h-phone">Every step of the<br />trip, up front</span>
         </h2>
         <p class="t-intro ut-morning-intro">
-          The commute card is a custom component in Apple’s style. It tells you what stage of the
-          trip you’re at, how long until the next part and where to go, all with the map in view.
+          The commute card is a custom component built in Apple’s style. It adapts to each stage of
+          your trip, showing how long until the next step and where to go without hiding the map.
         </p>
       </div>
 
@@ -290,9 +289,9 @@ const lessons = [
             <span class="h-phone">Just here<br />for the park</span>
           </h2>
           <p class="t-intro ut-park-intro">
-            The trolley is usually full of people visiting Klyde Warren Park or getting around
-            Uptown, so I wanted the app to work for them too. Ride Here gives them the same commute
-            card for one trip, with nothing to set up.
+            Many riders aren’t daily commuters. They’re visiting Klyde Warren Park or exploring
+            Uptown, so Ride Here gives them the same live trip card for a single ride with zero
+            setup.
           </p>
         </div>
 
@@ -306,8 +305,8 @@ const lessons = [
           <figcaption class="ut-closeup-caption">
             <div class="t-step-name">Tap a trolley</div>
             <p class="t-caption">
-              It introduces itself: its name, its age and its next stop. 186 is the Green Dragon,
-              built in 1913.
+              Every historic trolley introduces itself with its name, age, and next stop. Car 186
+              is the Green Dragon, built in 1913.
             </p>
           </figcaption>
         </figure>
@@ -328,8 +327,8 @@ const lessons = [
           <div class="ut-park-step-words">
             <h3 class="t-step-name">Search for a place</h3>
             <p class="t-caption">
-              You don’t need to know the stops. Type “Klyde” and you get the ones around the park,
-              with the next trolley at each.
+              You don’t need to memorize stop names. Type “Klyde” to see every stop near the park,
+              along with the next trolley at each.
             </p>
           </div>
         </div>
@@ -347,7 +346,7 @@ const lessons = [
           </div>
           <div class="ut-park-step-words">
             <h3 class="t-step-name">Tap Ride Here</h3>
-            <p class="t-caption">The app works out where to get on and which trolley to take.</p>
+            <p class="t-caption">The app figures out where to board and which trolley to catch.</p>
           </div>
         </div>
       </div>
@@ -363,8 +362,8 @@ const lessons = [
         <figcaption class="ut-closeup-caption">
           <div class="t-step-name">Tap a trolley</div>
           <p class="t-caption">
-            It introduces itself: its name, its age and its next stop. 186 is the Green Dragon,
-            built in 1913.
+            Every historic trolley introduces itself with its name, age, and next stop. Car 186 is
+            the Green Dragon, built in 1913.
           </p>
         </figcaption>
       </figure>
@@ -380,8 +379,8 @@ const lessons = [
           <span class="h-phone">Honest<br />arrival times</span>
         </h2>
         <p class="t-intro ut-honest-intro">
-          Every arrival shows how sure the app is. A wrong time is worse than no time, so when the
-          app can’t tell, it says so.
+          Every arrival shows how confident the app is. A wrong estimate is worse than no estimate,
+          so when the app can’t be sure, it says so.
         </p>
       </div>
 
@@ -432,9 +431,9 @@ const lessons = [
           <span class="h-phone">Where I<br />followed Apple</span>
         </h2>
         <p class="t-intro ut-followed-intro">
-          I built my own components within Apple’s Human Interface Guidelines, so they work the way
-          people expect. iOS also lets the commute card live outside the app, so most mornings you
-          won’t even need to open it.
+          I built custom components inside Apple’s Human Interface Guidelines so they behave the way
+          iPhone users expect. iOS also lets the commute card live outside the app, so most mornings
+          you never even have to open it.
         </p>
       </div>
 
@@ -443,11 +442,11 @@ const lessons = [
         <div class="ut-callout-col ut-callout-col--left">
           <div class="ut-callout-note">
             <h3 class="t-step-name">Apple’s text sizes</h3>
-            <p class="t-caption">Turn up your iPhone’s text size and the card grows too.</p>
+            <p class="t-caption">Turn up your iPhone’s text size and the card scales right along with it.</p>
           </div>
           <div class="ut-callout-note">
-            <h3 class="t-step-name">Apple’s symbols</h3>
-            <p class="t-caption">You know these icons, so the steps need no labels.</p>
+            <h3 class="t-step-name">SF Symbols</h3>
+            <p class="t-caption">Familiar system icons let each step speak for itself with no labels needed.</p>
           </div>
         </div>
 
@@ -475,7 +474,7 @@ const lessons = [
         <div class="ut-commute-card-wrap">
           <img
             src="/redesign/uptown-trolley/commute-card-large.png"
-            alt="Uptown Trolley maroon commute card showing 4 min to your stop, Trolley 186 is 7 min away, progress icons, and 7:35 ETA"
+            alt="Uptown Trolley maroon commute card showing 4 min to your stop, Trolley 186 is 12 min away, progress icons, and 7:35 ETA"
             class="ut-commute-card-img"
             loading="lazy"
           />
@@ -504,15 +503,15 @@ const lessons = [
 
         <div class="ut-callout-col ut-callout-col--right">
           <div class="ut-callout-note">
-            <h3 class="t-step-name">One big button</h3>
+            <h3 class="t-step-name">One big tap target</h3>
             <p class="t-caption">
-              Tap anywhere to see the whole trip. It’s easy to hit while you’re walking.
+              Tap anywhere on the card to see the full trip. Easy to hit while walking.
             </p>
           </div>
           <div class="ut-callout-note">
             <h3 class="t-step-name">Works with VoiceOver</h3>
             <p class="t-caption">
-              If you can’t see the screen, your iPhone reads you the whole card in one go.
+              VoiceOver reads the entire card as one clear summary instead of fragmented labels.
             </p>
           </div>
         </div>
@@ -522,7 +521,7 @@ const lessons = [
       <div class="ut-followed-diagram-phone">
         <img
           src="/redesign/uptown-trolley/commute-card-large.png"
-          alt="Uptown Trolley maroon commute card showing 4 min to your stop"
+          alt="Uptown Trolley maroon commute card showing 4 min to your stop, Trolley 186 is 12 min away"
           class="ut-commute-card-img"
           loading="lazy"
         />
@@ -548,23 +547,23 @@ const lessons = [
         </div>
         <div class="ut-phone-notes-grid">
           <div class="ut-callout-note">
-            <h3 class="t-step-name">Apple’s symbols</h3>
-            <p class="t-caption">You know these icons, so the steps need no labels.</p>
+            <h3 class="t-step-name">SF Symbols</h3>
+            <p class="t-caption">Familiar system icons let each step speak for itself with no labels needed.</p>
           </div>
           <div class="ut-callout-note">
-            <h3 class="t-step-name">One big button</h3>
+            <h3 class="t-step-name">One big tap target</h3>
             <p class="t-caption">
-              Tap anywhere to see the whole trip. It’s easy to hit while you’re walking.
+              Tap anywhere on the card to see the full trip. Easy to hit while walking.
             </p>
           </div>
           <div class="ut-callout-note">
             <h3 class="t-step-name">Apple’s text sizes</h3>
-            <p class="t-caption">Turn up your iPhone’s text size and the card grows too.</p>
+            <p class="t-caption">Turn up your iPhone’s text size and the card scales right along with it.</p>
           </div>
           <div class="ut-callout-note">
             <h3 class="t-step-name">Works with VoiceOver</h3>
             <p class="t-caption">
-              If you can’t see the screen, your iPhone reads you the whole card in one go.
+              VoiceOver reads the entire card as one clear summary instead of fragmented labels.
             </p>
           </div>
         </div>
@@ -604,7 +603,8 @@ const lessons = [
           <span class="h-phone">Where I broke<br />from Apple</span>
         </h2>
         <p class="t-intro">
-          Apple’s way was my default. I only broke from it when that made the app better.
+          Apple’s conventions were my default. I only broke from them when it made the commute
+          better.
         </p>
       </div>
 
@@ -623,7 +623,7 @@ const lessons = [
               <figcaption class="ut-pic-label">Uptown Trolley</figcaption>
               <img
                 src="/redesign/uptown-trolley/trolley-trip-card.png"
-                alt="Uptown Trolley sheet placing the Leave in 10 min trip card above Find a stop"
+                alt="Uptown Trolley sheet placing the live commute card above Find a stop"
                 loading="lazy"
               />
             </figure>
@@ -631,8 +631,8 @@ const lessons = [
           <div class="ut-choice-words">
             <h3 class="t-heading">Your trip comes first</h3>
             <p class="t-body">
-              Apple Maps puts search at the top. Here your trip sits above it, because on a weekday
-              morning that’s what you need most.
+              Apple Maps puts search at the top of the sheet. Here your live trip sits above
+              search, because on a weekday morning that’s what you need first.
             </p>
           </div>
         </div>
@@ -661,8 +661,9 @@ const lessons = [
           <div class="ut-choice-words">
             <h3 class="t-heading">The hours open with a tap</h3>
             <p class="t-body">
-              In Apple Maps you press and hold the weather to see more. Most riders would never find
-              that, so here it’s one tap.
+              In Apple Maps, you have to press and hold the weather badge to see details, and the
+              card opens away from your thumb. Most riders would never find that, so here service
+              hours open with one tap right in place.
             </p>
           </div>
         </div>
@@ -676,7 +677,7 @@ const lessons = [
       <div class="section-header">
         <h2 class="t-section-title ink-title">What I learned</h2>
         <p class="t-intro">
-          Some of it came from Apple, and some of it came from riding the trolley.
+          Some of it came from studying Apple, and some came from riding the trolley.
         </p>
       </div>
 
@@ -704,7 +705,7 @@ const lessons = [
   <NextProject
     title="Janus"
     href="/work/janus"
-    description="I’m building one tool for both iPhone and Android, so you don’t have to go back and forth or pick just one."
+    description="One workspace for designing native iPhone and Android apps side by side, without switching tools or picking just one."
     inProgress={true}
     variant="janus"
   />
