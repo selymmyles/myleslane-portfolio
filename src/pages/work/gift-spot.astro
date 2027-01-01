@@ -2,7 +2,6 @@
 import RedesignLayout from "../../layouts/RedesignLayout.astro";
 import Tag from "../../components/redesign/Tag.astro";
 import NextProject from "../../components/redesign/NextProject.astro";
-import ConfettiCanvas from "../../components/redesign/ConfettiCanvas.astro";
 import PhoneVideo from "../../components/redesign/PhoneVideo.astro";
 import { generatePaperPaths, generateSawtoothEdge, type PaperKind } from "../../lib/papers";
 
@@ -545,25 +544,15 @@ const rowBottomEdge = generateSawtoothEdge(636, 12, 6.5, "bottom");
                 ))}
               </svg>
             </div>
-            <!-- Phone frame + coral dotted background screen (BEHIND confetti) -->
-            <img
-              src="/redesign/gift-spot/given-phone-bg.png"
-              alt=""
-              aria-hidden="true"
-              class="given-phone-bg"
-              loading="lazy"
-            />
-            <!-- Live WebGL confetti.glsl bursting out from behind the gift card -->
-            <div class="given-confetti-wrap">
-              <ConfettiCanvas />
+            <!-- Real in-app recording of tapping Mark as given and the native confetti celebration -->
+            <div class="given-phone-video">
+              <PhoneVideo
+                src="/redesign/gift-spot/given-celebration.mp4"
+                poster="/redesign/gift-spot/given-celebration.png"
+                alt="Gift Spot recording of tapping Mark as given on Linen apron as Mom’s paper and confetti take over the screen"
+                variant="hero"
+              />
             </div>
-            <!-- Tilted linen apron photo + check + Given! + Done + Undo (IN FRONT OF confetti) -->
-            <img
-              src="/redesign/gift-spot/given-phone-fg.png"
-              alt="Gift Spot Given celebration screen for Linen apron for Mom’s birthday with flying confetti"
-              class="given-phone-fg"
-              loading="lazy"
-            />
           </div>
         </div>
 
@@ -1138,33 +1127,11 @@ const rowBottomEdge = generateSawtoothEdge(636, 12, 6.5, "bottom");
     z-index: 0;
   }
 
-  .given-phone-bg {
+  .given-phone-video {
     position: relative;
     z-index: 1;
     width: 100%;
     height: auto;
-  }
-
-  .given-confetti-wrap {
-    /* Centered over the phone and spilling outward symmetrically (724x820 over 330x688) */
-    position: absolute;
-    left: -59.7%;
-    top: -8.7%;
-    width: 219.4%;
-    height: 119.2%;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .given-phone-fg {
-    /* Exact screen rect inside XL iPhone bezel: x=12.29/330, y=12.29/688, w=305.43/330, h=663.51/688 */
-    position: absolute;
-    left: 3.72%;
-    top: 1.79%;
-    width: 92.55%;
-    height: 96.44%;
-    z-index: 3;
-    pointer-events: none;
   }
 
   .gs-given-copy {
