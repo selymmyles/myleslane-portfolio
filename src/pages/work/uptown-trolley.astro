@@ -3,6 +3,7 @@ import RedesignLayout from "../../layouts/RedesignLayout.astro";
 import Tag from "../../components/redesign/Tag.astro";
 import NextProject from "../../components/redesign/NextProject.astro";
 import PhoneVideo from "../../components/redesign/PhoneVideo.astro";
+import InkVideo from "../../components/redesign/InkVideo.astro";
 
 const heroTags = ["iPhone app", "Product design", "SwiftUI", "Live Activities", "Voice search"];
 
@@ -621,18 +622,20 @@ const lessons = [
           <div class="ut-choice-pair">
             <figure class="ut-labelled-pic">
               <figcaption class="ut-pic-label">Apple Maps</figcaption>
-              <img
-                src="/redesign/uptown-trolley/apple-maps-weather.png"
-                alt="Apple Maps screenshot showing the weather badge in the top-left corner of the map"
-                loading="lazy"
+              <InkVideo
+                src="/redesign/uptown-trolley/apple-maps-weather.mp4"
+                poster="/redesign/uptown-trolley/apple-maps-weather.png"
+                alt="Apple Maps recording showing pressing and holding the top-left weather pill until the Weather card opens in the middle of the screen"
+                syncGroup="hours-compare"
               />
             </figure>
             <figure class="ut-labelled-pic">
               <figcaption class="ut-pic-label">Uptown Trolley</figcaption>
-              <img
-                src="/redesign/uptown-trolley/trolley-service-hours.png"
-                alt="Uptown Trolley service hours popover opening with a single tap"
-                loading="lazy"
+              <InkVideo
+                src="/redesign/uptown-trolley/trolley-service-hours.mp4"
+                poster="/redesign/uptown-trolley/trolley-service-hours.png"
+                alt="Uptown Trolley recording showing a single tap on the top-left pill opening Service Hours immediately in place"
+                syncGroup="hours-compare"
               />
             </figure>
           </div>

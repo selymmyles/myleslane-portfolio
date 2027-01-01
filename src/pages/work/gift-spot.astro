@@ -7,7 +7,13 @@ import { generatePaperPaths, generateSawtoothEdge, type PaperKind } from "../../
 
 const heroTags = ["iPhone app", "Product design", "SwiftUI", "AI capture", "Design system"];
 
-const fourWays = [
+const fourWays: Array<{
+  img: string;
+  video?: string;
+  alt: string;
+  name: string;
+  text: string;
+}> = [
   {
     img: "/redesign/gift-spot/step-save-app.png",
     alt: "Gift Spot iOS Share Sheet saving a TikTok directly to a shelf",
@@ -16,7 +22,8 @@ const fourWays = [
   },
   {
     img: "/redesign/gift-spot/step-paste-link.png",
-    alt: "Gift Spot Add a gift sheet after pasting a link",
+    video: "/redesign/gift-spot/step-paste-link.mp4",
+    alt: "Gift Spot recording of pasting a product link and watching the photo, name, and price fill in automatically before saving to Mom’s shelf",
     name: "Paste a link",
     text: "The photo, name, store and price fill in on their own. AI shortens the name if it’s too long.",
   },
@@ -28,7 +35,8 @@ const fourWays = [
   },
   {
     img: "/redesign/gift-spot/step-type-it.png",
-    alt: "Gift Spot manual Type it screen for Pickleball lessons",
+    video: "/redesign/gift-spot/step-type-it.mp4",
+    alt: "Gift Spot recording of typing Pickleball lessons into Type it and saving it for later",
     name: "Type it in",
     text: "If it’s just an idea in your head, type it out and save it for later.",
   },
@@ -56,13 +64,15 @@ const saveAndForget: Array<{
   },
   {
     img: "/redesign/gift-spot/step-add-dates.png",
-    alt: "Gift Spot Add a date sheet for Kim’s birthday",
+    video: "/redesign/gift-spot/step-add-dates.mp4",
+    alt: "Gift Spot recording of tapping Add a date, searching Mother’s Day in Holidays, and adding it to Kim’s profile",
     name: "Add their dates",
     text: "Birthdays, anniversaries, or a day of their own. Holidays are already in there.",
   },
   {
     img: "/redesign/gift-spot/step-reminds-you.png",
-    alt: "Gift Spot custom reminder schedule sheet for Mom",
+    video: "/redesign/gift-spot/step-reminds-you.mp4",
+    alt: "Gift Spot recording of switching reminders to Just for Mom and adding an On the day reminder",
     name: "It reminds you",
     text: "Add a bunch and set them however you like, for everyone or just for Mom.",
   },
@@ -305,12 +315,23 @@ const rowBottomEdge = generateSawtoothEdge(636, 12, 6.5, "bottom");
         {fourWays.map((step) => (
           <div class="gs-step">
             <div class="gs-step-phone-wrap">
-              <img
-                src={step.img}
-                alt={step.alt}
-                class="gs-step-phone device-shadow"
-                loading="lazy"
-              />
+              {step.video ? (
+                <div class="gs-step-phone device-shadow">
+                  <PhoneVideo
+                    src={step.video}
+                    poster={step.img}
+                    alt={step.alt}
+                    variant="step"
+                  />
+                </div>
+              ) : (
+                <img
+                  src={step.img}
+                  alt={step.alt}
+                  class="gs-step-phone device-shadow"
+                  loading="lazy"
+                />
+              )}
             </div>
             <div class="gs-step-words">
               <h3 class="t-step-name">{step.name}</h3>

@@ -2,8 +2,18 @@
 import RedesignLayout from "../layouts/RedesignLayout.astro";
 import GreetingBubble from "../components/redesign/GreetingBubble.astro";
 import Tag from "../components/redesign/Tag.astro";
+import PhoneVideo from "../components/redesign/PhoneVideo.astro";
 
-const projects = [
+const projects: Array<{
+  title: string;
+  year: string;
+  href: string;
+  description: string;
+  inProgress: boolean;
+  tags: string[];
+  mediaType: "phones" | "macbook";
+  images: Array<{ src: string; video?: string; alt: string }>;
+}> = [
   {
     title: "Gift Spot",
     year: "2027",
@@ -12,11 +22,23 @@ const projects = [
       "An easier way to always have a gift ready. Save a TikTok, link or photo and the app fills in the rest, keeps it on that person’s shelf and reminds you before birthdays and holidays, as early and as often as you like.",
     inProgress: false,
     tags: ["iPhone app", "Product design", "SwiftUI", "AI capture", "Design system"],
-    mediaType: "phones" as const,
+    mediaType: "phones",
     images: [
-      { src: "/redesign/home/gift-spot-home.png", alt: "Gift Spot home screen" },
-      { src: "/redesign/home/gift-spot-mom.png", alt: "Gift Spot Mom’s shelf" },
-      { src: "/redesign/home/gift-spot-given.png", alt: "Gift Spot Given celebration screen" },
+      {
+        src: "/redesign/home/gift-spot-home.png",
+        video: "/redesign/home/gift-spot-home.mp4",
+        alt: "Gift Spot home screen scrolling across personalized wrapping-paper shelves",
+      },
+      {
+        src: "/redesign/home/gift-spot-mom.png",
+        video: "/redesign/home/gift-spot-mom.mp4",
+        alt: "Gift Spot Mom’s shelf switching across Ideas, Given, and Collections",
+      },
+      {
+        src: "/redesign/home/gift-spot-given.png",
+        video: "/redesign/gift-spot/given-celebration.mp4",
+        alt: "Gift Spot Given celebration screen with confetti burst",
+      },
     ],
   },
   {
@@ -27,11 +49,19 @@ const projects = [
       "Locals needed two apps to catch Dallas’s trolley, and neither was great, so I made a better one. It’s free, follows Apple’s own guidelines and puts all the important info up front, for a daily commute or just a trip to Klyde Warren Park.",
     inProgress: true,
     tags: ["iPhone app", "Product design", "SwiftUI", "Live Activities", "Voice search"],
-    mediaType: "phones" as const,
+    mediaType: "phones",
     images: [
-      { src: "/redesign/home/trolley-leave.png", alt: "Uptown Trolley 7:02 leave in 10 screen" },
+      {
+        src: "/redesign/home/trolley-leave.png",
+        video: "/redesign/home/trolley-leave.mp4",
+        alt: "Uptown Trolley commute card expanding and collapsing its live trip breakdown",
+      },
       { src: "/redesign/home/trolley-lock.png", alt: "Uptown Trolley 7:12 Lock Screen alert" },
-      { src: "/redesign/home/trolley-riding.png", alt: "Uptown Trolley 7:21 riding screen" },
+      {
+        src: "/redesign/home/trolley-riding.png",
+        video: "/redesign/uptown-trolley/park-ride-here.mp4",
+        alt: "Uptown Trolley Ride Here flow launching an active trip card and route",
+      },
     ],
   },
   {
@@ -42,7 +72,7 @@ const projects = [
       "Designing for iPhone and Android means going back and forth, so I’m building one tool for both. Each keeps its own design system, and when they differ on purpose, you mark it and Janus keeps track.",
     inProgress: true,
     tags: ["Mac app", "Product design", "Developer tool", "iOS + Android", "Design systems"],
-    mediaType: "macbook" as const,
+    mediaType: "macbook",
     images: [{ src: "/redesign/home/janus-macbook.png", alt: "Janus Mac app showing iPhone and Android side by side" }],
   },
 ];
@@ -168,7 +198,16 @@ const facts = [
           >
             {project.images.map((img) => (
               <div class={`project-media-item project-media-item--${project.mediaType}`}>
-                <img src={img.src} alt={img.alt} loading="lazy" />
+                {img.video ? (
+                  <PhoneVideo
+                    src={img.video}
+                    poster={img.src}
+                    alt={img.alt}
+                    variant="home"
+                  />
+                ) : (
+                  <img src={img.src} alt={img.alt} loading="lazy" />
+                )}
               </div>
             ))}
           </a>

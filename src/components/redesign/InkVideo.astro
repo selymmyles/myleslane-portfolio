@@ -1,0 +1,239 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  alt: string;
+  syncGroup?: string;
+  class?: string;
+}
+
+const {
+  src,
+  poster,
+  alt,
+  syncGroup,
+  class: className = "",
+} = Astro.props;
+---
+
+<div
+  class={`ink-video-shell ${className}`}
+  data-ink-video
+  data-sync-group={syncGroup}
+>
+  <img
+    src={poster}
+    alt={alt}
+    class="ink-video-poster"
+    loading="lazy"
+  />
+  <video
+    class="ink-video-el"
+    muted
+    loop={!syncGroup}
+    playsinline
+    preload={syncGroup ? "auto" : "metadata"}
+    aria-hidden="true"
+    tabindex="-1"
+    data-ink-video-el
+  >
+    <source src={src} type="video/mp4" />
+  </video>
+  <img
+    src="/redesign/ink-frame-square.png"
+    alt=""
+    aria-hidden="true"
+    class="ink-video-frame"
+    loading="lazy"
+  />
+</div>
+
+<script>
+  function initInkVideos() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const shells = Array.from(document.querySelectorAll<HTMLElement>("[data-ink-video]"));
+    if (!shells.length) return;
+
+    const groups = new Map<string, HTMLElement[]>();
+    const standalone: HTMLElement[] = [];
+
+    for (const shell of shells) {
+      const g = shell.dataset.syncGroup;
+      if (g) {
+        const list = groups.get(g) ?? [];
+        list.push(shell);
+        groups.set(g, list);
+      } else {
+        standalone.push(shell);
+      }
+    }
+
+    const pauseShell = (shell: HTMLElement) => {
+      const v = shell.querySelector<HTMLVideoElement>("[data-ink-video-el]");
+      if (!v) return;
+      v.pause();
+      shell.classList.remove("is-playing");
+    };
+
+    const pauseAll = () => {
+      for (const shell of shells) pauseShell(shell);
+    };
+
+    // Synced groups: wait until every video in the group is buffered and visible, then restart & play in lockstep
+    for (const [, groupShells] of groups) {
+      const videos = groupShells
+        .map((s) => s.querySelector<HTMLVideoElement>("[data-ink-video-el]"))
+        .filter((v): v is HTMLVideoElement => Boolean(v));
+      if (!videos.length) continue;
+
+      let inView = false;
+      let restartPending = false;
+
+      const allReady = () => videos.every((v) => v.readyState >= 2);
+
+      const startGroupFromZero = () => {
+        if (reducedMotion.matches || !inView) return;
+        if (!allReady()) {
+          for (const v of videos) {
+            if (v.readyState < 2) v.load();
+          }
+          return;
+        }
+        restartPending = false;
+        for (const v of videos) {
+          v.pause();
+          v.currentTime = 0;
+        }
+        Promise.all(
+          videos.map((v, idx) => {
+            const p = v.play();
+            if (p && typeof p.then === "function") {
+              return p
+                .then(() => {
+                  groupShells[idx]?.classList.add("is-playing");
+                })
+                .catch(() => {});
+            }
+            groupShells[idx]?.classList.add("is-playing");
+            return Promise.resolve();
+          })
+        );
+      };
+
+      const checkEnded = () => {
+        if (reducedMotion.matches || !inView || restartPending) return;
+        if (videos.every((v) => v.ended)) {
+          restartPending = true;
+          window.setTimeout(startGroupFromZero, 120);
+        }
+      };
+
+      for (const v of videos) {
+        v.addEventListener("loadeddata", () => {
+          if (inView && allReady() && videos.every((vid) => vid.paused)) {
+            startGroupFromZero();
+          }
+        });
+        v.addEventListener("ended", checkEnded);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const anchor = groupShells[0].parentElement ?? groupShells[0];
+        const io = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.some((e) => e.isIntersecting);
+            inView = visible;
+            if (visible && !reducedMotion.matches) {
+              startGroupFromZero();
+            } else {
+              for (const s of groupShells) {
+                const v = s.querySelector<HTMLVideoElement>("[data-ink-video-el]");
+                v?.pause();
+              }
+            }
+          },
+          { rootMargin: "120px", threshold: 0.15 }
+        );
+        io.observe(anchor);
+      }
+    }
+
+    // Standalone ink videos
+    if (standalone.length && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (reducedMotion.matches) return;
+          for (const entry of entries) {
+            const shell = entry.target as HTMLElement;
+            const v = shell.querySelector<HTMLVideoElement>("[data-ink-video-el]");
+            if (!v) continue;
+            if (entry.isIntersecting) {
+              const p = v.play();
+              if (p && typeof p.then === "function") {
+                p.then(() => shell.classList.add("is-playing")).catch(() => {});
+              }
+            } else {
+              v.pause();
+            }
+          }
+        },
+        { rootMargin: "120px", threshold: 0.15 }
+      );
+      for (const shell of standalone) io.observe(shell);
+    }
+
+    reducedMotion.addEventListener("change", (ev) => {
+      if (ev.matches) pauseAll();
+    });
+  }
+
+  initInkVideos();
+</script>
+
+<style>
+  .ink-video-shell {
+    position: relative;
+    display: block;
+    width: 100%;
+    line-height: 0;
+  }
+
+  .ink-video-poster {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ink-video-el {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8%;
+    opacity: 0;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ink-video-shell.is-playing .ink-video-el {
+    opacity: 1;
+  }
+
+  .ink-video-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ink-video-el,
+    .ink-video-frame {
+      display: none !important;
+    }
+  }
+</style>
