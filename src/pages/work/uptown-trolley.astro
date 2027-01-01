@@ -10,7 +10,7 @@ const heroTags = ["iPhone app", "Product design", "SwiftUI", "Live Activities", 
 const morningSteps = [
   {
     img: "/redesign/uptown-trolley/morning-leave.png",
-    alt: "Uptown Trolley 7:12 Lock Screen alert saying Leave now",
+    alt: "Uptown Trolley Live Activity on the iPhone Lock Screen showing 3 min to your stop and Trolley 186",
     time: "7:12",
     name: "Leave",
     text: "Your phone tells you it’s time to go, even while it’s locked.",
@@ -56,7 +56,14 @@ const honestNotes = [
   },
 ];
 
-const followedCloseups = [
+const followedCloseups: Array<{
+  img: string;
+  video?: string;
+  frameSrc?: string;
+  alt: string;
+  name: string;
+  text: string;
+}> = [
   {
     img: "/redesign/uptown-trolley/closeup-lock-screen.png",
     alt: "Uptown Trolley Live Activity on the iPhone Lock Screen",
@@ -65,7 +72,9 @@ const followedCloseups = [
   },
   {
     img: "/redesign/uptown-trolley/closeup-dynamic-island.png",
-    alt: "Uptown Trolley Live Activity inside the Dynamic Island",
+    video: "/redesign/uptown-trolley/closeup-dynamic-island.mp4",
+    frameSrc: "/redesign/ink-frame-closeup.png",
+    alt: "Uptown Trolley Live Activity expanding from compact to full view inside the Dynamic Island",
     name: "Dynamic Island",
     text: "It follows you into other apps. It’s black because Apple keeps the island that way.",
   },
@@ -565,7 +574,17 @@ const lessons = [
       <div class="ut-closeups-grid">
         {followedCloseups.map((item) => (
           <figure class="ut-closeup">
-            <img src={item.img} alt={item.alt} class="ut-closeup-img" loading="lazy" />
+            {item.video ? (
+              <InkVideo
+                src={item.video}
+                poster={item.img}
+                frameSrc={item.frameSrc}
+                alt={item.alt}
+                class="ut-closeup-img"
+              />
+            ) : (
+              <img src={item.img} alt={item.alt} class="ut-closeup-img" loading="lazy" />
+            )}
             <figcaption class="ut-closeup-caption">
               <div class="t-step-name">{item.name}</div>
               <p class="t-caption">{item.text}</p>

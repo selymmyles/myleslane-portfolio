@@ -3,6 +3,7 @@ interface Props {
   src: string;
   poster: string;
   alt: string;
+  frameSrc?: string;
   syncGroup?: string;
   class?: string;
 }
@@ -11,6 +12,7 @@ const {
   src,
   poster,
   alt,
+  frameSrc = "/redesign/ink-frame-square.png",
   syncGroup,
   class: className = "",
 } = Astro.props;
@@ -40,7 +42,7 @@ const {
     <source src={src} type="video/mp4" />
   </video>
   <img
-    src="/redesign/ink-frame-square.png"
+    src={frameSrc}
     alt=""
     aria-hidden="true"
     class="ink-video-frame"
@@ -206,11 +208,11 @@ const {
 
   .ink-video-el {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: 1.5px;
+    width: calc(100% - 3px);
+    height: calc(100% - 3px);
     object-fit: cover;
-    border-radius: 8%;
+    border-radius: 6.5% / 8%;
     opacity: 0;
     transition: opacity 180ms ease;
     pointer-events: none;
